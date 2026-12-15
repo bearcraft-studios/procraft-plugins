@@ -1,0 +1,44 @@
+# Writes stats.json: each listed plugin's downloads over all its releases, and its newest release's
+# version and when it came out. Daily, when plugins.json changes on main, and by hand.
+name: Downloads
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths: [plugins.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# one run at a time, none cancelled: each writes stats.json whole
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count each plugin's downloads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/registry.py stats
+
+      - name: Commit stats.json if it changed
+        run: |
+          if git diff --quiet -- stats.json; then
+            echo "stats.json is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit -m "chore: update download counts"
+          # a pull request merged meanwhile: stats.json is the bot's alone, so it goes on top
+          git push || { git pull --rebase origin main && git push; }

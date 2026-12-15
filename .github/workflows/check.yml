@@ -1,0 +1,41 @@
+# Checks a pull request's plugins.json: every entry as the app reads it, and the release of each
+# entry it adds or changes (a public repository, a plugin file whose manifest is the entry's
+# plugin). A maintainer still reads the plugin's source before merging.
+name: Check the list
+
+on:
+  pull_request:
+    paths:
+      - plugins.json
+      - .github/scripts/registry.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The list before this pull request
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo '{"plugins": []}' > "$RUNNER_TEMP/base.json"
+          if [ -n "$BASE_REF" ] && git fetch --depth=1 origin "refs/heads/$BASE_REF"; then
+            git show FETCH_HEAD:plugins.json > "$RUNNER_TEMP/base.json" || echo '{"plugins": []}' > "$RUNNER_TEMP/base.json"
+          fi
+
+      - name: Check plugins.json and the plugins it adds or changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            python3 .github/scripts/registry.py check "$RUNNER_TEMP/base.json"
+          else
+            python3 .github/scripts/registry.py check
+          fi
