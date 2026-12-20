@@ -47,10 +47,54 @@ lands in `target/plugins/`.
 - `stats.json`: written by an Action, not by hand. Per plugin: downloads, newest version and when it
   came out; for a plugin in a folder also the address, size and SHA-256 of its newest file and the
   release notes, which is what the app installs from.
+- `removed.json`: plugins taken off the list, each with its id, date and reason.
+  `broken.json`: plugin versions the apps turn off at start, with a notice. Both are written by owners.
 - `plugins/`: the folders. `tools/`: packing. `.github/`: the checks and the releases.
 
 ProCraft and ToonCraft are separate apps with separate lists. A plugin that runs in both is listed in
 each: the same entry here and in [`bearcraft-studios/tooncraft-plugins`](https://github.com/bearcraft-studios/tooncraft-plugins).
+
+## How the app reads the list
+
+The app reads this repository only when the person asks (opening **Browse plugins**, Refresh, Check
+for updates, opening a plugin's page, Install, Update); nothing in the background, nothing at start.
+
+- **The list.** `plugins.json` and `stats.json` are read together from `main`, and kept for an hour.
+  An entry that breaks the list's rules isn't shown. Only entries whose `apps` names the app, and
+  whose `minAppVersion` the app meets, are listed.
+- **What is searched.** What is typed is split into words, and each word must be in the plugin's
+  `name`, `author`, `description`, `id` or `tags`, in any case. Nothing else is searched: not the
+  README, not the plugin's code.
+- **When the README is read.** When a plugin's page opens, not for the cards: from `README.md` at the
+  top of the plugin's default branch (for a plugin in a folder here, the one in its folder), with
+  its pictures after the text. The `picture` of an entry is the card's small picture.
+- **When the manifest is read.** When a file is installed or updated, from the file itself, and
+  never before: the app checks that its `id` is the entry's and shows what the plugin can do. The
+  list's own fields (`name`, `author`, `description`) are what Browse shows before that.
+- **How a release is picked.** A plugin in its own repository: the repository's newest release that
+  is not a draft or a pre-release, GitHub's own "latest", whose tag is a version (`1.2.0` or
+  `v1.2.0`); its plugin file is the first asset ending `.craft-plugin`, and the size and SHA-256 the
+  release gives for it must match what is downloaded. A plugin in a folder here: what `stats.json`
+  says (the newest release tagged `<folder>-<version>`, with its file's address, size and
+  SHA-256), because this repository's releases are many plugins' together. A release is newer
+  than the installed one by its version numbers.
+- **Plugins taken off, and versions turned off.** `removed.json` and `broken.json` hold them, with a
+  reason each; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Where to report a plugin's bugs
+
+A bug or a request about a plugin goes to **that plugin's own issues**: for a plugin by someone else,
+the repository its page names; for one of ours in a folder here, an issue in this repository with
+the plugin's name in the title. This repository's issues are for the **list**: a plugin that does
+harm or breaks a rule (**Report a plugin**), a removal its author asks for, and the list's own
+files. An issue here about how a plugin of someone else's behaves is passed on to its author.
+
+## Announce a release
+
+A new release needs no pull request: publish it and people with the plugin installed see an Update
+button. To tell people about it, post it in the ProCraft Discord:
+[discord.gg/AbYsjXU8rj](https://discord.gg/AbYsjXU8rj), with a link to the release and a line on
+what changed.
 
 ## What the app checks, and what it doesn't
 
