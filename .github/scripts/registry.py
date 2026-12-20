@@ -28,6 +28,9 @@
     --base-removed FILE, or this one) may not be added to the list again unless the pull request
     has the label `relist-ok` (an owner's); without BASE, no id may be in both.
 
+    broken.json is checked too: {"schema": 1, "broken": [{"id", "versions", "date", "reason"}, ...]},
+    the versions of a plugin that an app turns off when it starts, with a notice.
+
     python3 .github/scripts/registry.py plan
         Prints, one a line, the folders whose plugin's version has no release yet.
 
@@ -59,6 +62,7 @@ THIS_REPO = os.environ.get('GITHUB_REPOSITORY', 'bearcraft-studios/procraft-plug
 LIST = 'plugins.json'
 STATS = 'stats.json'
 REMOVED = 'removed.json'
+BROKEN = 'broken.json'
 PLUGINS = 'plugins'
 # The folders of PLUGINS that hold shared code, not a plugin.
 NOT_PLUGINS = ('kit',)
@@ -83,6 +87,7 @@ MOST_README = 1 << 20
 MOST_NOTICES = 1 << 20
 MOST_NOTICE_ENTRIES = 1000
 MOST_REASON = 300
+MOST_BROKEN_VERSIONS = 50
 
 TIME = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\Z')
 TAG = re.compile(r'[a-z0-9-]+\Z')
@@ -363,6 +368,24 @@ def removed_problems(entry):
         if extra:
             found.append('only `id`, `date` and `reason` belong here, not ' + ', '.join(f'`{k}`' for k in extra[:5]))
     return found
+
+
+def broken_problems(entry):
+    found = notice_problems(entry)
+    if isinstance(entry, dict):
+        versions = entry.get('versions')
+        if not (isinstance(versions, list) and 0 < len(versions) <= MOST_BROKEN_VERSIONS
+                and all(valid_version(v) for v in versions) and len(set(versions)) == len(versions)):
+            found.append(f'`versions`: 1 to {MOST_BROKEN_VERSIONS} different versions like "1.2.0", each exactly as the plugin\'s manifest gives it')
+        extra = sorted(set(entry) - {'id', 'versions', 'date', 'reason'})
+        if extra:
+            found.append('only `id`, `versions`, `date` and `reason` belong here, not ' + ', '.join(f'`{k}`' for k in extra[:5]))
+    return found
+
+
+def read_broken(path=BROKEN):
+    """(entries, problems) of broken.json."""
+    return read_notices(path, 'broken', broken_problems)
 
 
 def read_removed(path=REMOVED):
@@ -864,6 +887,7 @@ def check(base=None, report=None, pull=None, base_removed=None):
             before, base_ids = {}, None
     gone, removed_found = read_removed()
     found.extend(removed_found)
+    found.extend(read_broken()[1])
     gone = {e['id']: e for e in gone if isinstance(e, dict) and isinstance(e.get('id'), str)} if not removed_found else {}
     if base_removed:
         gone = {**removed_ids(base_removed), **gone}

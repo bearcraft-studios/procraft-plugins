@@ -83,6 +83,8 @@ class InTheCheck(unittest.TestCase):
             json.dump({'schema': 1, 'folders': [], 'plugins': []}, f)
         with open(os.path.join(root, 'removed.json'), 'w') as f:
             json.dump({'schema': 1, 'removed': []}, f)
+        with open(os.path.join(root, 'broken.json'), 'w') as f:
+            json.dump({'schema': 1, 'broken': []}, f)
         out = os.path.join(root, 'report')
         old = os.getcwd()
         os.chdir(root)

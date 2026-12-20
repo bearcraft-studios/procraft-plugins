@@ -57,6 +57,48 @@ class Removed(unittest.TestCase):
         self.assertTrue(any('twice' in p for p in found))
 
 
+BAD = {'id': 'io.example.thing', 'versions': ['1.0.2', '1.0.3'], 'date': '2026-12-20',
+       'reason': 'It crashes ProCraft when it starts.'}
+
+
+class Broken(unittest.TestCase):
+    def test_empty_and_good(self):
+        d = tempfile.mkdtemp()
+        self.assertEqual(registry.read_broken(write(d, 'a.json', {'schema': 1, 'broken': []})), ([], []))
+        self.assertEqual(registry.read_broken(write(d, 'b.json', {'schema': 1, 'broken': [BAD]})), ([BAD], []))
+
+    def test_this_repository_starts_empty_and_holds(self):
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.assertEqual(registry.read_broken(os.path.join(here, 'broken.json')), ([], []))
+
+    def test_bad_entries(self):
+        d = tempfile.mkdtemp()
+        cases = [({**BAD, 'versions': []}, 'versions'), ({**BAD, 'versions': '1.0.2'}, 'versions'),
+                 ({**BAD, 'versions': ['1.0']}, 'versions'), ({**BAD, 'versions': ['1.0.2', '1.0.2']}, 'versions'),
+                 ({**BAD, 'versions': ['1.0.2-beta']}, 'versions'), ({**BAD, 'versions': [f'1.0.{i}' for i in range(51)]}, 'versions'),
+                 ({k: v for k, v in BAD.items() if k != 'versions'}, 'versions'), ({**BAD, 'id': 'x'}, 'id'),
+                 ({**BAD, 'date': 'today'}, 'date'), ({**BAD, 'reason': ' '}, 'reason'), ({**BAD, 'since': 1}, 'since')]
+        for entry, word in cases:
+            found = registry.read_broken(write(d, 'x.json', {'schema': 1, 'broken': [entry]}))[1]
+            self.assertTrue(any(word in p for p in found), (entry, found))
+
+    def test_a_bad_file_fails_the_check(self):
+        root = tempfile.mkdtemp()
+        write(root, 'plugins.json', {'schema': 1, 'folders': [], 'plugins': []})
+        write(root, 'removed.json', {'schema': 1, 'removed': []})
+        write(root, 'broken.json', {'schema': 1, 'broken': [{**BAD, 'versions': []}]})
+        old = os.getcwd()
+        os.chdir(root)
+        try:
+            self.assertFalse(registry.check())
+            os.remove('broken.json')
+            self.assertFalse(registry.check())
+            write(root, 'broken.json', {'schema': 1, 'broken': [BAD]})
+            self.assertTrue(registry.check())
+        finally:
+            os.chdir(old)
+
+
 class ComingBack(unittest.TestCase):
     gone = {GONE['id']: GONE}
 

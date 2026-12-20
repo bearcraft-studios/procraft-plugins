@@ -133,6 +133,31 @@ id is in `removed.json`, in this branch or in the one it merges into, fails, eve
 request deletes the notice. An owner who agrees it should come back puts the label **relist-ok** on
 the pull request, and deletes the id's line from `removed.json` in it.
 
+## Versions an app turns off: `broken.json`
+
+When a version of a plugin does harm or stops the app (a crash at start, lost drawings), an owner
+adds it to `broken.json`. The apps read the file when they read the list; a plugin they have
+installed at one of the versions listed is turned off at the app's start, with a notice that shows
+the reason. The plugin stays installed, and a newer version, installed from the list as usual,
+runs again.
+
+```json
+{
+  "schema": 1,
+  "broken": [
+    { "id": "jane.grid-tools", "versions": ["1.0.2", "1.0.3"], "date": "2026-12-20",
+      "reason": "Crashes ProCraft when it starts." }
+  ]
+}
+```
+
+- `id`: the plugin's id, as in `plugins.json`. One entry per id: add its versions to the same list.
+- `versions`: 1 to 50 different versions, each as the plugin's manifest writes it (`1.0.2`). A
+  version matches exactly; there are no ranges.
+- `date` (`YYYY-MM-DD`) and `reason` (1 to 300 plain characters, the words the notice shows).
+- No other fields. The file is empty now. A file the check can't read is a failed check, and an
+  app that can't read it turns nothing off.
+
 ## Change the checks themselves
 
 Anything under `.github/` or `tools/`, and any file called `registry.py` or `report.py`, is part of
