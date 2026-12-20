@@ -9,6 +9,10 @@
         release's plugin file and its notes. A repository that can't be read keeps its last numbers.
         stats.json is written only when a number changed.
 
+    A new stats.json that lost more than 5 % of the old entries of plugins still listed, or has
+    fewer than 10 entries (fewer than all, if fewer are listed), is refused: the old file stays,
+    the run fails (the workflow then opens an issue). STATS_ACCEPT_LOSS=1 accepts it.
+
     python3 .github/scripts/registry.py check [BASE] [--report DIR] [--changed FILE] [--base-removed FILE]
         Checks plugins.json as the app reads it, every entry holding to the list's rules; each
         "folders" entry against its folder here (manifest, README, pictures); and the newest
@@ -88,6 +92,8 @@ MOST_NOTICES = 1 << 20
 MOST_NOTICE_ENTRIES = 1000
 MOST_REASON = 300
 MOST_BROKEN_VERSIONS = 50
+MOST_LOSS = 0.05
+STATS_FLOOR = 10
 
 TIME = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\Z')
 TAG = re.compile(r'[a-z0-9-]+\Z')
@@ -103,6 +109,10 @@ README_PICTURE = re.compile(r'!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)
 
 class Unread(Exception):
     """A request that brought no good answer."""
+
+
+class Refused(Exception):
+    """A new stats.json that must not replace the old one."""
 
 
 def annotation(kind, text, file=None):
@@ -514,8 +524,26 @@ def folder_row(releases_here, folder):
     return row
 
 
-def stats(now=None):
-    """stats.json written again; whether it changed."""
+def stats_refusal(old, new, expected):
+    """Why a new stats.json shouldn't replace the old one, or []: it lost more than MOST_LOSS of the
+    old entries of plugins that are still listed (`expected`: the ids on the list), or holds fewer
+    than STATS_FLOOR entries (fewer than all, when fewer are listed) although more are listed.
+    Plugins taken off the list lose their entry rightly and don't count."""
+    found = []
+    before = [i for i in old if i in expected]
+    lost = [i for i in before if i not in new]
+    if lost and len(lost) > MOST_LOSS * len(before):
+        found.append(f'the new numbers lost {len(lost)} of the {len(before)} listed plugins\' entries '
+                     f'(more than {int(MOST_LOSS * 100)} %): {", ".join(lost[:5])}{"..." if len(lost) > 5 else ""}')
+    floor = min(STATS_FLOOR, len(expected))
+    if len(new) < floor:
+        found.append(f'the new numbers hold {len(new)} entries, under the floor of {floor}')
+    return found
+
+
+def stats(now=None, accept_loss=False):
+    """stats.json written again; whether it changed. Refused (the old file stays) when it lost too
+    much, unless `accept_loss`."""
     old = read_stats()
     old_plugins = old.get('plugins') if isinstance(old.get('plugins'), dict) else {}
     plugins = {}
@@ -544,6 +572,12 @@ def stats(now=None):
                 plugins[item['id']] = row
             elif isinstance(old_plugins.get(item['id']), dict):
                 plugins[item['id']] = old_plugins[item['id']]
+    expected = {i['id'] for i in kept(read_list())} | {i['id'] for i in folders}
+    refusal = stats_refusal(old_plugins, plugins, expected)
+    if refusal and accept_loss:
+        print(annotation('warning', 'accepted by hand: ' + '; '.join(refusal)))
+    elif refusal:
+        raise Refused('; '.join(refusal))
     if plugins == old_plugins and old.get('schema') == 1:
         print(f'{len(plugins)} plugins, no change')
         return False
@@ -937,7 +971,12 @@ def plan():
 
 def main(args):
     if args[:1] == ['stats'] and len(args) == 1:
-        stats()
+        try:
+            stats(accept_loss=os.environ.get('STATS_ACCEPT_LOSS') == '1')
+        except Refused as e:
+            print(annotation('error', f'{STATS} was not written: {e}. The old file stays; if the loss is meant, '
+                                      f'run the Downloads workflow by hand with accept_loss.'))
+            return 1
         return 0
     if args[:1] == ['plan'] and len(args) == 1:
         print('\n'.join(plan()))

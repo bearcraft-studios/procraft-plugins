@@ -185,5 +185,9 @@ pull request that changes them could make itself pass. To keep that from working
 - **Labels:** the `report` and `removal` labels the issue forms use, and **checks-ok** and
   **relist-ok** (made by you the first time; the check makes **Ready for review**, **Validation failed** and
   **touches-checks** itself).
+- **The Downloads Action** refuses to write a `stats.json` that lost more than 5 % of its entries
+  (plugins still listed) or has fewer than 10, and keeps the old file. The run then fails, and one
+  issue (label `run-failed`) holds its link; it is updated by each failing run and closed by the
+  first one that works. If a loss is meant, run the workflow by hand with **accept_loss** ticked.
 - **Read the source before merging.** The check can't tell what a plugin does with the permissions
   it asks for.
