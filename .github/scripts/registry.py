@@ -9,15 +9,19 @@
         release's plugin file and its notes. A repository that can't be read keeps its last numbers.
         stats.json is written only when a number changed.
 
-    python3 .github/scripts/registry.py check [BASE] [--report DIR]
+    python3 .github/scripts/registry.py check [BASE] [--report DIR] [--changed FILE]
         Checks plugins.json as the app reads it, every entry holding to the list's rules; each
         "folders" entry against its folder here (manifest, README, pictures); and the newest
         release of each "plugins" entry added or changed since BASE (the list before a pull
         request; without it, every entry): a public repository, a release whose tag is a version,
         carrying a plugin file of the size and SHA-256 its release gives, whose manifest has the
         entry's id and names the apps the entry names. With --report, DIR gets report.md (the
-        comment for the pull request) and result ("ready" or "failed"). Exits 1 if anything
-        doesn't hold.
+        comment for the pull request) and result ("ready" or "failed"). With --changed, FILE
+        lists the pull request's changed files, one a line; one that changes the checks
+        (gate.py) is warned about in the report, and fails for a first-time contributor (the
+        PR_ASSOCIATION environment variable) until the pull request has the label `checks-ok` (the
+        JSON list PR_LABELS). Whether that label came after the last commit is for the report
+        workflow's status `checks-gate` to say, from the main branch. Exits 1 if anything doesn't hold.
 
     python3 .github/scripts/registry.py plan
         Prints, one a line, the folders whose plugin's version has no release yet.
@@ -38,6 +42,8 @@ import unicodedata
 import urllib.error
 import urllib.request
 import zipfile
+
+import gate
 
 # The app whose list this is.
 APP = 'procraft'
@@ -683,11 +689,34 @@ def check_repo_readme(item):
 
 # The check of a pull request
 
-def check(base=None, report=None):
-    """plugins.json checked; whether it all holds."""
+def pull_from_env(changed, env=None):
+    """What the pull request is, from the workflow's environment and the file of its changed paths."""
+    env = os.environ if env is None else env
+    try:
+        with open(changed, encoding='utf-8') as f:
+            paths = [line.strip() for line in f.read(1 << 20).splitlines() if line.strip()]
+    except OSError:
+        paths = []
+    try:
+        labels = json.loads(env.get('PR_LABELS') or '[]')
+    except ValueError:
+        labels = []
+    labels = labels if isinstance(labels, list) else []
+    return {'paths': paths, 'association': env.get('PR_ASSOCIATION', ''),
+            'approved': gate.APPROVED in labels}
+
+
+def check(base=None, report=None, pull=None):
+    """plugins.json checked; whether it all holds. `pull`: the pull request, see pull_from_env."""
     items = read_list()
     folders = read_folders()
     found = []
+    notes = ''
+    if pull is not None:
+        touching, why = gate.decide(pull['paths'], pull['association'], pull['approved'])
+        notes = gate.warning(touching)
+        if why:
+            found.append(why)
     if len(items) + len(folders) > MOST_ENTRIES:
         found.append(f'over {MOST_ENTRIES} entries')
     ids, repos, names = {}, {}, {}
@@ -736,14 +765,14 @@ def check(base=None, report=None):
     summary = f'{len(folders)} folder plugins, {len(items)} listed from other repositories ({len(changed)} added or changed), {len(found)} problems'
     print(summary)
     if report:
-        write_report(report, found, summary)
+        write_report(report, found, summary, notes)
     return not found
 
 
-def write_report(directory, found, summary):
+def write_report(directory, found, summary, notes=''):
     """report.md (the comment) and result in `directory`."""
     os.makedirs(directory, exist_ok=True)
-    text = f'{MARKER}\n## Plugin check: {"passed" if not found else "failed"}\n\n{summary}.\n\n'
+    text = f'{MARKER}\n## Plugin check: {"passed" if not found else "failed"}\n\n{summary}.\n\n{notes}'
     if found:
         text += 'What to fix (push again and this comment updates):\n\n' + ''.join(f'- {p}\n' for p in found)
     else:
@@ -776,16 +805,18 @@ def main(args):
         print('\n'.join(plan()))
         return 0
     if args[:1] == ['check']:
-        rest, report = args[1:], None
-        if '--report' in rest:
-            at = rest.index('--report')
-            if at + 1 >= len(rest):
-                print(__doc__)
-                return 2
-            report = rest[at + 1]
-            rest = rest[:at] + rest[at + 2:]
+        rest, options = args[1:], {}
+        for flag in ('--report', '--changed'):
+            if flag in rest:
+                at = rest.index(flag)
+                if at + 1 >= len(rest):
+                    print(__doc__)
+                    return 2
+                options[flag] = rest[at + 1]
+                rest = rest[:at] + rest[at + 2:]
         if len(rest) <= 1:
-            return 0 if check(rest[0] if rest else None, report) else 1
+            pull = pull_from_env(options['--changed']) if '--changed' in options else None
+            return 0 if check(rest[0] if rest else None, options.get('--report'), pull) else 1
     print(__doc__)
     return 2
 

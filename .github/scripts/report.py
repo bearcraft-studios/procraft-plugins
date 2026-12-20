@@ -5,6 +5,10 @@ Reads REPORT_DIR/report.md and REPORT_DIR/result ("ready" or "failed") as plain 
 open pull request whose head is HEAD_SHA, writes one comment of its own (the one holding MARKER,
 made by this workflow's bot; updated, never added to) and sets the label "Ready for review" or
 "Validation failed". Nothing the pull request brings is run.
+
+It also guards the checks themselves, since it is the one part of them a pull request can't change:
+a pull request that changes the checks gets the label `touches-checks`, a warning in the comment
+and the status `checks-gate` (red for a first-time contributor until an owner's `checks-ok`).
 """
 
 import json
@@ -14,6 +18,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import gate
+
 API = os.environ.get('GITHUB_API_URL', 'https://api.github.com').rstrip('/')
 REPO = os.environ.get('GITHUB_REPOSITORY', '')
 MARKER = '<!-- procraft-plugins-check -->'
@@ -21,7 +27,9 @@ LABELS = {
     'ready': ('Ready for review', '0e8a16', 'The check passed; a maintainer reads the plugin next'),
     'failed': ('Validation failed', 'b60205', 'The check found something to fix'),
 }
+TOUCHES = (gate.TOUCHES, 'fbca04', 'The pull request changes the checks: an owner reads those files first')
 MOST_BODY = 60000
+MOST_FILE_PAGES = 30
 
 
 def request(method, path, body=None, ok=(200, 201, 204)):
@@ -103,6 +111,60 @@ def put_label(number, result):
     request('POST', f'/repos/{REPO}/issues/{number}/labels', {'labels': [LABELS[result][0]]})
 
 
+def pages(path, key=None, most=10):
+    """Every item of a list the API gives in pages of 100 (`key`: the list's name in an object)."""
+    found = []
+    for page in range(1, most + 1):
+        status, got = request('GET', f'{path}{"&" if "?" in path else "?"}per_page=100&page={page}')
+        got = got.get(key) if key and isinstance(got, dict) else got
+        if status != 200 or not isinstance(got, list):
+            break
+        found.extend(got)
+        if len(got) < 100:
+            break
+    return found
+
+
+def changed_paths(number):
+    """The paths the pull request changes, renames counted at both ends. GitHub lists at most 3000
+    files; a pull request that long is treated as touching the checks."""
+    files = pages(f'/repos/{REPO}/pulls/{number}/files', most=MOST_FILE_PAGES)
+    paths = [f[k] for f in files if isinstance(f, dict) for k in ('filename', 'previous_filename') if isinstance(f.get(k), str)]
+    if len(files) >= 100 * MOST_FILE_PAGES:
+        paths.append('.github/(more files than GitHub lists)')
+    return paths
+
+
+def first_check_run(sha):
+    """When the Check workflow first ran on `sha`, or None."""
+    runs = pages(f'/repos/{REPO}/actions/workflows/check.yml/runs?head_sha={sha}&event=pull_request', key='workflow_runs', most=1)
+    times = [r['created_at'] for r in runs if isinstance(r, dict) and isinstance(r.get('created_at'), str)]
+    return min(times) if times else None
+
+
+def put_touches_label(number, touching):
+    name, colour, description = TOUCHES
+    if touching:
+        request('POST', f'/repos/{REPO}/labels', {'name': name, 'color': colour, 'description': description})
+        request('POST', f'/repos/{REPO}/issues/{number}/labels', {'labels': [name]})
+    else:
+        request('DELETE', f'/repos/{REPO}/issues/{number}/labels/{urllib.parse.quote(name)}')
+
+
+def put_gate(number, sha):
+    """The label `touches-checks`, the status `checks-gate` on the commit, and the warning (or '')."""
+    paths = changed_paths(number)
+    status, pull = request('GET', f'/repos/{REPO}/pulls/{number}')
+    association = pull.get('author_association', '') if status == 200 and isinstance(pull, dict) else ''
+    events = pages(f'/repos/{REPO}/issues/{number}/events') if gate.touched(paths) else []
+    approved = gate.approved_since(events, first_check_run(sha)) if events else False
+    touching, why = gate.decide(paths, association, approved)
+    put_touches_label(number, touching)
+    state, text = ('failure', why) if why else ('success', 'the checks are unchanged' if not touching else 'the checks changed: an owner has read them or the author is known')
+    request('POST', f'/repos/{REPO}/statuses/{sha}', {'state': state, 'context': gate.STATUS, 'description': text[:140]})
+    return gate.warning(touching)
+
+
 def main():
     sha = os.environ.get('HEAD_SHA', '')
     if len(sha) != 40 or any(c not in '0123456789abcdef' for c in sha):
@@ -113,6 +175,9 @@ def main():
         print('no open pull request for that commit')
         return 0
     result, body = read_report(os.environ.get('REPORT_DIR', 'report'), os.environ.get('RUN_URL', ''))
+    warning = put_gate(number, sha)
+    if warning and 'changes the checks' not in body:
+        body = body.rstrip('\n') + '\n\n' + warning.replace('<', '&lt;').replace('@', '@\u200b')
     put_comment(number, body)
     put_label(number, result)
     print(f'#{number}: {result}')

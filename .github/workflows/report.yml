@@ -1,7 +1,9 @@
 # Puts the check's result on its pull request: the label "Ready for review" or "Validation failed",
 # and one comment of its own that it updates. It runs from the main branch, with write rights,
 # and never runs anything the pull request brings: it reads the check's report (two text files)
-# as data and finds the pull request by the commit the check ran on.
+# as data and finds the pull request by the commit the check ran on. It also gates changes to the
+# checks themselves (label touches-checks, status checks-gate): it runs from main, which no pull
+# request can change.
 name: Report the check
 
 on:
@@ -14,6 +16,7 @@ permissions:
   actions: read
   issues: write
   pull-requests: write
+  statuses: write
 
 jobs:
   report:

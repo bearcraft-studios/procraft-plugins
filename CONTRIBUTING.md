@@ -110,15 +110,32 @@ A new plugin of ours is a new folder plus an entry in `"folders"`:
 `folder` is 1 to 64 lower-case letters, digits and `-` (not at either end), one entry per folder, and
 the folder holds a manifest whose `id` is the entry's.
 
+## Change the checks themselves
+
+Anything under `.github/` or `tools/`, and any file called `registry.py` or `report.py`, is part of
+how pull requests are checked. The check runs the pull request's own copy of those files, so a
+pull request that changes them could make itself pass. To keep that from working:
+
+- The **Report the check** workflow runs from `main`, which no pull request can change. It puts
+  the label **touches-checks** on such a pull request, adds a warning to the check's comment, and
+  sets the status **checks-gate**.
+- For a **first-time contributor** (someone with no pull request merged here yet), **checks-gate**
+  and the check stay red. For anyone else the warning and the label are all there is.
+- An owner reads every changed file, then adds the label **checks-ok**. It counts only if it is
+  put on after the pull request's last commit: a push after it makes it stale, and the owner
+  adds it again (remove it, add it). Only owners may give the label, so give the triage role
+  to owners only.
+
 ## For maintainers: what to switch on in GitHub
 
 - **Branch protection (or a ruleset) on `main`:** require a pull request, and require the status
-  check **check** (the Check workflow's job) to pass. Let the `github-actions` bot bypass the pull
+  checks **check** (the Check workflow's job) and **checks-gate** (set by the Report workflow) to pass. Let the `github-actions` bot bypass the pull
   request rule, or the **Downloads** Action can't commit `stats.json`.
 - **Settings, Actions, General:** allow actions from this repository and from GitHub; set the
   workflow permissions to read-only by default (each workflow asks for what it needs); for pull
   requests from forks, require approval for first-time contributors.
-- **Labels:** the `report` and `removal` labels the issue forms use (the check makes **Ready for
-  review** and **Validation failed** itself the first time).
+- **Labels:** the `report` and `removal` labels the issue forms use, and **checks-ok** (made by
+  you the first time; the check makes **Ready for review**, **Validation failed** and
+  **touches-checks** itself).
 - **Read the source before merging.** The check can't tell what a plugin does with the permissions
   it asks for.

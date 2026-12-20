@@ -6,14 +6,10 @@
 name: Check
 
 on:
+  # no path filter: a pull request that changes only the checks must be checked and gated too, and
+  # labels (an owner's checks-ok) run it again
   pull_request:
-    paths:
-      - plugins.json
-      - plugins/**
-      - Cargo.toml
-      - tools/**
-      - .github/scripts/**
-      - .github/workflows/check.yml
+    types: [opened, reopened, synchronize, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
@@ -37,6 +33,15 @@ jobs:
             git show FETCH_HEAD:plugins.json > "$RUNNER_TEMP/base.json" || echo '{"plugins": []}' > "$RUNNER_TEMP/base.json"
           fi
 
+      - name: The files this pull request changes
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          : > "$RUNNER_TEMP/changed.txt"
+          if [ -n "$BASE_REF" ]; then
+            git fetch --depth=1 origin "refs/heads/$BASE_REF" && git diff --name-only --no-renames FETCH_HEAD HEAD > "$RUNNER_TEMP/changed.txt" || true
+          fi
+
       - name: Tests of the check itself
         run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
@@ -46,9 +51,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_REF: ${{ github.base_ref }}
+          PR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
           if [ -n "$BASE_REF" ]; then
-            python3 .github/scripts/registry.py check "$RUNNER_TEMP/base.json" --report "$RUNNER_TEMP/report"
+            python3 .github/scripts/registry.py check "$RUNNER_TEMP/base.json" --changed "$RUNNER_TEMP/changed.txt" --report "$RUNNER_TEMP/report"
           else
             python3 .github/scripts/registry.py check --report "$RUNNER_TEMP/report"
           fi
