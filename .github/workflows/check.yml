@@ -1,13 +1,19 @@
-# Checks a pull request's plugins.json: every entry as the app reads it, and the release of each
-# entry it adds or changes (a public repository, a plugin file whose manifest is the entry's
-# plugin). A maintainer still reads the plugin's source before merging.
-name: Check the list
+# Checks a pull request: plugins.json as the app reads it, each plugin folder it lists (manifest,
+# README, pictures), and the release of each plugin of another repository it adds or changes. It
+# runs the pull request's own files with no secrets and a read-only token, and only writes its
+# report as an artifact; report.yml, from the main branch, turns that into the label and the
+# comment. A maintainer still reads the plugin's source before merging.
+name: Check
 
 on:
   pull_request:
     paths:
       - plugins.json
-      - .github/scripts/registry.py
+      - plugins/**
+      - Cargo.toml
+      - tools/**
+      - .github/scripts/**
+      - .github/workflows/check.yml
   workflow_dispatch:
 
 permissions:
@@ -18,7 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: The list before this pull request
         env:
@@ -29,13 +37,31 @@ jobs:
             git show FETCH_HEAD:plugins.json > "$RUNNER_TEMP/base.json" || echo '{"plugins": []}' > "$RUNNER_TEMP/base.json"
           fi
 
-      - name: Check plugins.json and the plugins it adds or changes
+      - name: Tests of the check itself
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+
+      - name: Check plugins.json, the folders and the plugins it adds or changes
+        id: check
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_REF: ${{ github.base_ref }}
         run: |
           if [ -n "$BASE_REF" ]; then
-            python3 .github/scripts/registry.py check "$RUNNER_TEMP/base.json"
+            python3 .github/scripts/registry.py check "$RUNNER_TEMP/base.json" --report "$RUNNER_TEMP/report"
           else
-            python3 .github/scripts/registry.py check
+            python3 .github/scripts/registry.py check --report "$RUNNER_TEMP/report"
           fi
+
+      - name: The report, for the next workflow
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: check-report
+          path: ${{ runner.temp }}/report
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Fail if the check did
+        if: steps.check.outcome == 'failure'
+        run: exit 1

@@ -1,5 +1,7 @@
-# Writes stats.json: each listed plugin's downloads over all its releases, and its newest release's
-# version and when it came out. Daily, when plugins.json changes on main, and by hand.
+# Writes stats.json: each listed plugin's downloads over all its releases, its newest release's
+# version and when it came out, and for the plugins in this repository's folders the address, size
+# and SHA-256 of the newest release's file and its notes (what the app installs from). Daily, when
+# plugins.json changes on main, after a release, and by hand.
 name: Downloads
 
 on:
@@ -23,9 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Count each plugin's downloads
+      - name: Count each plugin's downloads and read the newest release of each
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/registry.py stats

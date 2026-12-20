@@ -1,79 +1,65 @@
 # ProCraft plugins
 
-The list of community plugins for ProCraft. The app reads it when someone opens **Browse plugins**
-on its Plugins page, and installs each plugin from its author's own GitHub releases. This
-repository holds no plugin files.
+The plugins for ProCraft. The app reads this repository when someone opens **Browse plugins** on
+its Plugins page, and installs a plugin from its releases.
 
-- `plugins.json`: one entry per plugin, read by the app from this repository's `main` branch.
-- `stats.json`: each plugin's downloads, newest version and when that came out. An Action writes it
-  once a day; please don't edit it.
+Two kinds of plugins are listed in `plugins.json`:
 
-ProCraft and ToonCraft are separate apps with separate lists. A plugin that runs in both is listed
-in each: the same entry here and in [`bearcraft-studios/tooncraft-plugins`](https://github.com/bearcraft-studios/tooncraft-plugins).
+- **In a folder here** (`"folders"`): the plugins of Bearcraft Studios. Each has a folder under
+  `plugins/` with its source, README, pictures and changelog, and its releases are in this
+  repository, tagged `<folder>-<version>` (`colour-tools-1.1.24`) with one file,
+  `<folder>.craft-plugin`.
+- **In the author's own repository** (`"plugins"`): everyone else's. The author keeps the source and
+  the releases; this list only names them. See [CONTRIBUTING.md](CONTRIBUTING.md) to list one.
 
-## Listing your plugin
+## The plugins in folders
 
-1. **Make a public repository** for the plugin, with a `README.md` at the top of its default
-   branch. The plugin's page in the app shows that README (headings, paragraphs, lists, quotes and
-   code; pictures, HTML and link addresses are left out).
-2. **Publish a release** whose tag is the version (`1.2.0` or `v1.2.0`), not a draft or a
-   pre-release, carrying **one plugin file**: `your-plugin.craft-plugin`. The file's manifest `id`
-   is the id you list, and its `apps` names `procraft`. Build the file from the source in the
-   repository.
-3. **Open a pull request** adding your entry at the end of `plugins.json`:
+<!-- plugins -->
 
-   ```json
-   {
-     "id": "jane.grid-tools",
-     "name": "Grid Tools",
-     "author": "Jane Doe",
-     "description": "Adds grid layers, and a panel to set their spacing.",
-     "repo": "jane/grid-tools",
-     "apps": ["procraft"],
-     "minAppVersion": "0.0.9",
-     "tags": ["layers", "guides"]
-   }
-   ```
+| | Plugin | What it does | Version |
+|---|---|---|---|
+| <img src="plugins/brush-engine/screenshots/1.png" width="160" alt="ProCraft brushes"> | [ProCraft brushes](plugins/brush-engine/) | Brushes from .brush and .brushset files, drawn by ProCraft's own brush engine: their shapes, grains, spacing, jitter, tapers, pen dynamics, colour dynamics and dual brushes. | 1.1.1 |
+| <img src="plugins/brush-extras/screenshots/1.png" width="160" alt="Brush extras"> | [Brush extras](plugins/brush-extras/) | Randomise in the brush studio, a sound as you draw, a pressure for your finger, strokes moved off the pen tip and QuickShape curves, each with a switch of its own. | 1.0.25 |
+| <img src="plugins/colour-tools/screenshots/1.png" width="160" alt="Colour tools"> | [Colour tools](plugins/colour-tools/) | A colour triangle in Classic, colour labels on layers and ColorDrop tools, each with a switch of its own. | 1.1.24 |
+| <img src="plugins/edit-layout/screenshots/1.png" width="160" alt="Edit layout"> | [Edit layout](plugins/edit-layout/) | Panels that float, snap to the edges and to each other, fold to a tab and make room for the canvas, and bars you move anywhere, kept for each way the screen turns. | 1.1.24 |
+|  | [ibisPaint brushes](plugins/ibis-brushes/) | ibisPaint brushes from pictures of their QR codes, drawn as that app draws them: timed ends, pressure and speed, jitter and particles, Double and Watercolor brushes, with a brush studio of their own. | 1.0.12 |
+| <img src="plugins/infinite-plugins/screenshots/1.png" width="160" alt="Infinite Plugins"> | [Infinite Plugins](plugins/infinite-plugins/) | Lasso fill, a paper for each artwork, the Solo and Trace layer views, filter layers and colour panel extras, each with a switch of its own. | 1.0.24 |
+| <img src="plugins/interface-look/screenshots/1.png" width="160" alt="Interface look"> | [Interface look](plugins/interface-look/) | The interface's size, colour and notices, its sliders, the area round the canvas and coloured brush previews, each with a switch of its own. | 1.1.24 |
+| <img src="plugins/keyboard-shortcuts/screenshots/1.png" width="160" alt="Keyboard shortcuts"> | [Keyboard shortcuts](plugins/keyboard-shortcuts/) | Lets you change which keys do what, and give keys to zooming, turning and panning the canvas: pick a shortcut and press the new keys. | 1.1.24 |
+|  | [Krita tools](plugins/krita-brushes/) | Krita brush presets and bundles drawn as Krita draws them, edited in a Krita brush studio of their own, and Krita's reference pictures, on the canvas and round it. | 2.1.0 |
+| <img src="plugins/layer-toolbox/screenshots/1.png" width="160" alt="Layer tools"> | [Layer tools](plugins/layer-toolbox/) | Picked layers take one opacity together, paste goes into masks and the eyedropper picks from a layer; grid and paper fills; and effects, each with a switch of its own. | 1.3.24 |
+| <img src="plugins/pop-up-palette/screenshots/1.png" width="160" alt="Pop-up palette"> | [Pop-up palette](plugins/pop-up-palette/) | A ring of your recent colours and brushes that opens where the pen is: set a pen button to Pop-up palette in Prefs, Pen buttons, then tap a colour or a brush to take it. | 1.0.24 |
+| <img src="plugins/radial-segments/screenshots/1.png" width="160" alt="Radial symmetry segments"> | [Radial symmetry segments](plugins/radial-segments/) | Radial symmetry makes as many parts as you choose, not only eight. | 2.0.1 |
+| <img src="plugins/storage-folder/screenshots/1.png" width="160" alt="Storage folder"> | [Storage folder](plugins/storage-folder/) | Keeps your artworks and time-lapse videos in a folder you pick, such as one a sync app keeps the same on your other devices, and brings in what changed there. | 2.0.2 |
+| <img src="plugins/tweening/screenshots/1.png" width="160" alt="Tweening"> | [Tweening](plugins/tweening/) | Animation Assist's frame options get In-between: a frame drawn between a frame and the next, the drawings slid and faded between them. Tap again for more. | 1.1.24 |
+| <img src="plugins/vector-layers/screenshots/1.png" width="160" alt="Vector layers"> | [Vector layers](plugins/vector-layers/) | Layers whose strokes stay strokes: drawn with any brush, then moved, restyled, cut or hidden as strokes, and filled by dropping a colour in them. | 1.2.25 |
+| <img src="plugins/view-tools/screenshots/1.png" width="160" alt="View tools"> | [View tools](plugins/view-tools/) | Values only, more Reference windows, Reset rotation and smoothing when zoomed in, each with a switch of its own. What you save and export stays as it is. | 2.0.1 |
 
-4. **The check** on your pull request reads the list as the app does, finds your newest release,
-   downloads its plugin file and checks that its manifest has your entry's `id` and names your
-   entry's `apps`. Then a maintainer reads the plugin's source and merges. From then on, Browse
-   lists your plugin.
+<!-- /plugins -->
 
-### The entry
+Shared code of the plugins that use it is in [`plugins/kit`](plugins/kit). To build a plugin:
+`python3 tools/pack_plugin.py colour-tools` (Rust with the `wasm32-unknown-unknown` target); the file
+lands in `target/plugins/`.
 
-| Field | Rule |
-|---|---|
-| `id` | The plugin's id, as its manifest gives it: lower-case letters, digits and `-`, in at least two dotted parts (`jane.grid-tools`). Not an app's own (`procraft.…`, `tooncraft.…`, `craft.…`). One entry per id. |
-| `name` | 1 to 60 characters. |
-| `author` | 1 to 60 characters. |
-| `description` | 1 to 200 characters. One sentence. |
-| `repo` | `owner/name` on GitHub. One entry per repository. |
-| `apps` | The apps it runs in (`procraft`, `tooncraft`). Must include `procraft`: ProCraft shows only the entries naming it. |
-| `minAppVersion` | Optional. The oldest ProCraft it runs on (`"0.0.9"`), or one per app (`{"procraft": "0.0.9"}`). Older apps don't show it. |
-| `tags` | Optional. Up to 8 words, each 1 to 24 lower-case letters, digits and `-`. |
+## Files
 
-Text is plain: no control or invisible characters. An entry that breaks a rule isn't shown by the
-app, and the check says which rule.
+- `plugins.json`: the list, read by the app from this repository's `main` branch.
+- `stats.json`: written by an Action, not by hand. Per plugin: downloads, newest version and when it
+  came out; for a plugin in a folder also the address, size and SHA-256 of its newest file and the
+  release notes, which is what the app installs from.
+- `plugins/`: the folders. `tools/`: packing. `.github/`: the checks and the releases.
 
-## Updates
-
-A new release is the update; no pull request needed. People with your plugin installed see an
-Update button and install it themselves, after seeing what the new version can do. To change your
-listing (its name, description or apps), open another pull request.
-
-## Downloads
-
-`stats.json` counts the downloads of every plugin file (`.craft-plugin`) over all your releases,
-drafts left out, and notes your newest release's version and date. Browse sorts by them.
+ProCraft and ToonCraft are separate apps with separate lists. A plugin that runs in both is listed in
+each: the same entry here and in [`bearcraft-studios/tooncraft-plugins`](https://github.com/bearcraft-studios/tooncraft-plugins).
 
 ## What the app checks, and what it doesn't
 
-Every plugin installed from this list is read and checked as any imported plugin file is, starts
-off, and shows what it can do before it's installed and before every update. The app checks the
-download's size and the SHA-256 GitHub gives for it, and that it is the plugin this list names. It
-doesn't check who the author is, or releases made after a listing was reviewed: a plugin found
-doing harm is taken off the list.
+Every plugin installed from this list is read and checked as any imported plugin file is, starts off,
+and shows what it can do before it's installed and before every update. The app checks the download's
+size and SHA-256, and that it is the plugin the list names. It doesn't check who the author is, or
+releases made after a listing was reviewed: a plugin found doing harm is taken off the list.
 
 Plugins not on the list can still be installed in the app with **Install from URL** (a repository's
 `owner/name` or a file's address).
+
+Chat: [discord.gg/AbYsjXU8rj](https://discord.gg/AbYsjXU8rj).

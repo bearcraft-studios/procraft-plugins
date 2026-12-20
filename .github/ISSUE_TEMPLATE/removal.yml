@@ -1,0 +1,26 @@
+name: Ask for a plugin's removal
+description: You are the author and want your plugin taken off the list, or you want a listing changed.
+title: "Removal: "
+labels: ["removal"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin
+      description: Its name and id, as in plugins.json.
+    validations:
+      required: true
+  - type: dropdown
+    id: ask
+    attributes:
+      label: What you ask
+      options:
+        - Take the plugin off the list
+        - Change its listing (name, description, apps)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Anything we should know
+      description: You can also open a pull request that removes or changes your entry in plugins.json; that is quicker.
