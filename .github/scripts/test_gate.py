@@ -81,6 +81,8 @@ class InTheCheck(unittest.TestCase):
         root = tempfile.mkdtemp()
         with open(os.path.join(root, 'plugins.json'), 'w') as f:
             json.dump({'schema': 1, 'folders': [], 'plugins': []}, f)
+        with open(os.path.join(root, 'removed.json'), 'w') as f:
+            json.dump({'schema': 1, 'removed': []}, f)
         out = os.path.join(root, 'report')
         old = os.getcwd()
         os.chdir(root)
@@ -99,7 +101,7 @@ class InTheCheck(unittest.TestCase):
         self.assertIn('checks-ok', text)
 
     def test_owner_label_lets_it_pass_but_the_warning_stays(self):
-        ok, text = self.run_check({'paths': ['tools/x.py'], 'association': 'NONE', 'approved': True})
+        ok, text = self.run_check({'paths': ['tools/x.py'], 'association': 'NONE', 'approved': True, 'relist': False})
         self.assertTrue(ok)
         self.assertIn('changes the checks', text)
 
@@ -114,7 +116,7 @@ class InTheCheck(unittest.TestCase):
         with open(path, 'w') as f:
             f.write('tools/a\n\n plugins.json \n')
         pull = registry.pull_from_env(path, {'PR_ASSOCIATION': 'NONE', 'PR_LABELS': '["bug", "checks-ok"]'})
-        self.assertEqual(pull, {'paths': ['tools/a', 'plugins.json'], 'association': 'NONE', 'approved': True})
+        self.assertEqual(pull, {'paths': ['tools/a', 'plugins.json'], 'association': 'NONE', 'approved': True, 'relist': False})
         for labels in ('["bug"]', 'junk', '{"checks-ok": 1}', ''):
             pull = registry.pull_from_env(path, {'PR_ASSOCIATION': 'NONE', 'PR_LABELS': labels})
             self.assertFalse(pull['approved'], labels)

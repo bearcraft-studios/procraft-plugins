@@ -110,6 +110,29 @@ A new plugin of ours is a new folder plus an entry in `"folders"`:
 `folder` is 1 to 64 lower-case letters, digits and `-` (not at either end), one entry per folder, and
 the folder holds a manifest whose `id` is the entry's.
 
+## Plugins taken off the list: `removed.json`
+
+When an owner takes a plugin off the list (harm, a broken rule, or its author asking), its entry is
+deleted from `plugins.json` and a line is added to `removed.json`, in the same pull request:
+
+```json
+{
+  "schema": 1,
+  "removed": [
+    { "id": "jane.grid-tools", "date": "2026-12-20", "reason": "Sent what it drew to a server nobody named." }
+  ]
+}
+```
+
+`id` is the plugin's id, `date` the day (`YYYY-MM-DD`), `reason` 1 to 300 plain characters, which
+the app shows later where a plugin that is installed has been taken off. One entry per id; no other
+fields. The file is empty now.
+
+The check keeps a removed id from coming back: a pull request that adds an entry (or a folder) whose
+id is in `removed.json`, in this branch or in the one it merges into, fails, even if the same pull
+request deletes the notice. An owner who agrees it should come back puts the label **relist-ok** on
+the pull request, and deletes the id's line from `removed.json` in it.
+
 ## Change the checks themselves
 
 Anything under `.github/` or `tools/`, and any file called `registry.py` or `report.py`, is part of
@@ -134,8 +157,8 @@ pull request that changes them could make itself pass. To keep that from working
 - **Settings, Actions, General:** allow actions from this repository and from GitHub; set the
   workflow permissions to read-only by default (each workflow asks for what it needs); for pull
   requests from forks, require approval for first-time contributors.
-- **Labels:** the `report` and `removal` labels the issue forms use, and **checks-ok** (made by
-  you the first time; the check makes **Ready for review**, **Validation failed** and
+- **Labels:** the `report` and `removal` labels the issue forms use, and **checks-ok** and
+  **relist-ok** (made by you the first time; the check makes **Ready for review**, **Validation failed** and
   **touches-checks** itself).
 - **Read the source before merging.** The check can't tell what a plugin does with the permissions
   it asks for.

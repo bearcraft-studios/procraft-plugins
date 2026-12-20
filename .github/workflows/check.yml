@@ -29,8 +29,10 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           echo '{"plugins": []}' > "$RUNNER_TEMP/base.json"
+          echo '{"schema": 1, "removed": []}' > "$RUNNER_TEMP/base-removed.json"
           if [ -n "$BASE_REF" ] && git fetch --depth=1 origin "refs/heads/$BASE_REF"; then
             git show FETCH_HEAD:plugins.json > "$RUNNER_TEMP/base.json" || echo '{"plugins": []}' > "$RUNNER_TEMP/base.json"
+            git show FETCH_HEAD:removed.json > "$RUNNER_TEMP/base-removed.json" || echo '{"schema": 1, "removed": []}' > "$RUNNER_TEMP/base-removed.json"
           fi
 
       - name: The files this pull request changes
@@ -55,7 +57,7 @@ jobs:
           PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
           if [ -n "$BASE_REF" ]; then
-            python3 .github/scripts/registry.py check "$RUNNER_TEMP/base.json" --changed "$RUNNER_TEMP/changed.txt" --report "$RUNNER_TEMP/report"
+            python3 .github/scripts/registry.py check "$RUNNER_TEMP/base.json" --changed "$RUNNER_TEMP/changed.txt" --base-removed "$RUNNER_TEMP/base-removed.json" --report "$RUNNER_TEMP/report"
           else
             python3 .github/scripts/registry.py check --report "$RUNNER_TEMP/report"
           fi

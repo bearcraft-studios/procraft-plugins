@@ -9,7 +9,7 @@
         release's plugin file and its notes. A repository that can't be read keeps its last numbers.
         stats.json is written only when a number changed.
 
-    python3 .github/scripts/registry.py check [BASE] [--report DIR] [--changed FILE]
+    python3 .github/scripts/registry.py check [BASE] [--report DIR] [--changed FILE] [--base-removed FILE]
         Checks plugins.json as the app reads it, every entry holding to the list's rules; each
         "folders" entry against its folder here (manifest, README, pictures); and the newest
         release of each "plugins" entry added or changed since BASE (the list before a pull
@@ -22,6 +22,11 @@
         PR_ASSOCIATION environment variable) until the pull request has the label `checks-ok` (the
         JSON list PR_LABELS). Whether that label came after the last commit is for the report
         workflow's status `checks-gate` to say, from the main branch. Exits 1 if anything doesn't hold.
+
+    removed.json is checked too: {"schema": 1, "removed": [{"id", "date", "reason"}, ...]}, the plugins
+    taken off the list. A plugin whose id is in it (BASE's removed.json, given with
+    --base-removed FILE, or this one) may not be added to the list again unless the pull request
+    has the label `relist-ok` (an owner's); without BASE, no id may be in both.
 
     python3 .github/scripts/registry.py plan
         Prints, one a line, the folders whose plugin's version has no release yet.
@@ -53,6 +58,7 @@ API = os.environ.get('GITHUB_API_URL', 'https://api.github.com').rstrip('/')
 THIS_REPO = os.environ.get('GITHUB_REPOSITORY', 'bearcraft-studios/procraft-plugins')
 LIST = 'plugins.json'
 STATS = 'stats.json'
+REMOVED = 'removed.json'
 PLUGINS = 'plugins'
 # The folders of PLUGINS that hold shared code, not a plugin.
 NOT_PLUGINS = ('kit',)
@@ -74,6 +80,9 @@ MOST_PICTURE = 2 << 20
 MOST_SIDE = 4096
 MOST_NOTES = 4000
 MOST_README = 1 << 20
+MOST_NOTICES = 1 << 20
+MOST_NOTICE_ENTRIES = 1000
+MOST_REASON = 300
 
 TIME = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\Z')
 TAG = re.compile(r'[a-z0-9-]+\Z')
@@ -81,6 +90,7 @@ REPO_PART = re.compile(r'[A-Za-z0-9._-]+\Z')
 ID_PART = re.compile(r'[a-z0-9-]+\Z')
 APP_ID = re.compile(r'[a-z0-9]+\Z')
 DIGITS = re.compile(r'[0-9]+\Z')
+DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}\Z')
 FOLDER = re.compile(r'[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?\Z')
 PICTURE_NAME = re.compile(r'\.(png|jpe?g|webp)\Z', re.I)
 README_PICTURE = re.compile(r'!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)')
@@ -286,6 +296,100 @@ def kept(items):
         ids.add(item['id'])
         repos.add(item['repo'].lower())
         found.append(item)
+    return found
+
+
+# removed.json, and the other files of notices to the apps
+
+def valid_date(text):
+    if not (isinstance(text, str) and DATE.match(text)):
+        return False
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
+
+
+def read_notices(path, key, entry_problems):
+    """(entries, problems) of a file {"schema": 1, key: [entries]}: each entry holds to
+    `entry_problems(entry)` (a list of what is wrong), and no id comes twice. A missing or
+    unreadable file is a problem; an empty list is fine."""
+    try:
+        with open(path, 'rb') as f:
+            data = f.read(MOST_NOTICES + 1)
+    except OSError:
+        return [], [f'{path} is missing']
+    if len(data) > MOST_NOTICES:
+        return [], [f'{path} is over {MOST_NOTICES} bytes']
+    try:
+        whole = json.loads(data)
+    except ValueError as e:
+        return [], [f'{path} isn\'t JSON: {e}']
+    entries = whole.get(key) if isinstance(whole, dict) else None
+    if not (isinstance(whole, dict) and whole.get('schema') == 1 and isinstance(entries, list)):
+        return [], [f'{path} must be {{"schema": 1, "{key}": [...]}}']
+    found = []
+    if len(entries) > MOST_NOTICE_ENTRIES:
+        found.append(f'{path}: over {MOST_NOTICE_ENTRIES} entries')
+    seen = set()
+    for at, entry in enumerate(entries):
+        found.extend(f'{path}: entry {at + 1}: {p}' for p in entry_problems(entry))
+        if isinstance(entry, dict) and isinstance(entry.get('id'), str):
+            if entry['id'] in seen:
+                found.append(f'{path}: entry {at + 1}: `{entry["id"]}` comes twice')
+            seen.add(entry['id'])
+    return entries, found
+
+
+def notice_problems(entry):
+    """What is wrong with the parts every notice has: id, date and reason."""
+    if not isinstance(entry, dict):
+        return ['it isn\'t an object']
+    found = []
+    if not (isinstance(entry.get('id'), str) and valid_id(entry['id'])):
+        found.append('`id`: a plugin id, lower-case letters, digits and -, in at least two dotted parts')
+    if not valid_date(entry.get('date')):
+        found.append('`date`: a day like 2026-12-20')
+    if plain(entry.get('reason'), MOST_REASON) is None:
+        found.append(f'`reason`: 1 to {MOST_REASON} characters, plain')
+    return found
+
+
+def removed_problems(entry):
+    found = notice_problems(entry)
+    if isinstance(entry, dict):
+        extra = sorted(set(entry) - {'id', 'date', 'reason'})
+        if extra:
+            found.append('only `id`, `date` and `reason` belong here, not ' + ', '.join(f'`{k}`' for k in extra[:5]))
+    return found
+
+
+def read_removed(path=REMOVED):
+    """(entries, problems) of removed.json."""
+    return read_notices(path, 'removed', removed_problems)
+
+
+def removed_ids(path):
+    """The ids of removed.json at `path`, or none if it can't be read."""
+    entries, found = read_notices(path, 'removed', removed_problems)
+    return {e['id']: e for e in entries if isinstance(e, dict) and isinstance(e.get('id'), str)} if not found else {}
+
+
+def came_back(listed, base_listed, gone, relist_ok):
+    """What says that plugins taken off the list are on it again. `listed`: the ids on the list
+    now; `base_listed`: those before the pull request (None: not known); `gone`: id -> its entry
+    in removed.json. With the owner's label (`relist_ok`) a plugin may come back."""
+    found = []
+    for plugin_id in sorted(listed):
+        if plugin_id not in gone or (base_listed is not None and plugin_id in base_listed):
+            continue
+        entry = gone[plugin_id]
+        if base_listed is None:
+            found.append(f'{plugin_id}: is in {REMOVED} ({entry.get("date")}) and on the list: delete one of them')
+        elif not relist_ok:
+            found.append(f'{plugin_id}: was taken off the list on {entry.get("date")} ({str(entry.get("reason"))[:80]}); '
+                         f'it comes back only with an owner\'s label `{gate.RELIST}`, and its entry in {REMOVED} deleted')
     return found
 
 
@@ -703,10 +807,10 @@ def pull_from_env(changed, env=None):
         labels = []
     labels = labels if isinstance(labels, list) else []
     return {'paths': paths, 'association': env.get('PR_ASSOCIATION', ''),
-            'approved': gate.APPROVED in labels}
+            'approved': gate.APPROVED in labels, 'relist': gate.RELIST in labels}
 
 
-def check(base=None, report=None, pull=None):
+def check(base=None, report=None, pull=None, base_removed=None):
     """plugins.json checked; whether it all holds. `pull`: the pull request, see pull_from_env."""
     items = read_list()
     folders = read_folders()
@@ -750,11 +854,21 @@ def check(base=None, report=None, pull=None):
         ids.setdefault(item['id'], at)
         repos.setdefault(item['repo'].lower(), at)
     before = {}
+    base_ids = None
     if base:
         try:
             before = {i['id']: i for i in read_list(base) if isinstance(i, dict) and isinstance(i.get('id'), str)}
+            before_folders = {i['id'] for i in read_folders(base) if isinstance(i, dict) and isinstance(i.get('id'), str)}
+            base_ids = set(before) | before_folders
         except SystemExit:
-            before = {}
+            before, base_ids = {}, None
+    gone, removed_found = read_removed()
+    found.extend(removed_found)
+    gone = {e['id']: e for e in gone if isinstance(e, dict) and isinstance(e.get('id'), str)} if not removed_found else {}
+    if base_removed:
+        gone = {**removed_ids(base_removed), **gone}
+    listed = {i['id'] for i in folders + items if isinstance(i, dict) and isinstance(i.get('id'), str)}
+    found.extend(came_back(listed, base_ids, gone, bool(pull and pull.get('relist'))))
     changed = [i for i in kept(items) if before.get(i['id']) != i]
     for item in changed:
         print(f'Checking the release of {item["id"]} ({item["repo"]})')
@@ -806,7 +920,7 @@ def main(args):
         return 0
     if args[:1] == ['check']:
         rest, options = args[1:], {}
-        for flag in ('--report', '--changed'):
+        for flag in ('--report', '--changed', '--base-removed'):
             if flag in rest:
                 at = rest.index(flag)
                 if at + 1 >= len(rest):
@@ -816,7 +930,7 @@ def main(args):
                 rest = rest[:at] + rest[at + 2:]
         if len(rest) <= 1:
             pull = pull_from_env(options['--changed']) if '--changed' in options else None
-            return 0 if check(rest[0] if rest else None, options.get('--report'), pull) else 1
+            return 0 if check(rest[0] if rest else None, options.get('--report'), pull, options.get('--base-removed')) else 1
     print(__doc__)
     return 2
 
