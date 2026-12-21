@@ -61,7 +61,7 @@ Pictures of the plugin at work:
 
 ![Lasso fill: draw an outline and it fills as you lift the pen](screenshots/1.png)
 
-![A Halftone filter layer over the drawing, which stays as it was underneath](screenshots/2.png)
+![A Pixelate filter layer over the drawing, which stays as it was underneath](screenshots/2.png)
 
 ![A rough paper under the artwork, with its grain and colour](screenshots/3.png)
 

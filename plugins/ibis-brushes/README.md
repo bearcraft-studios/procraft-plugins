@@ -34,6 +34,12 @@ Pictures of the plugin at work:
 
 <!-- pictures -->
 
+![A brush read from a picture of its QR code, in several colours and sizes](screenshots/1.png)
+
+![The ibisPaint brush studio, with that brush's own settings](screenshots/2.png)
+
+<!-- /pictures -->
+
 ## What it asks for
 
 Nothing beyond reading and changing the drawing it works on. It reads the pictures you import. It does not use the internet. It asks for a folder only when you save a brush as a QR code picture, and then only the one you pick.
