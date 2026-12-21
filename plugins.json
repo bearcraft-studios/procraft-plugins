@@ -141,7 +141,8 @@
         "brushes",
         "import",
         "reference"
-      ]
+      ],
+      "picture": "screenshots/1.png"
     },
     {
       "id": "io.github.artcraftandroid.layer-toolbox",

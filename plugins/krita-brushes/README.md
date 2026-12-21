@@ -45,6 +45,12 @@ Pictures of the plugin at work:
 
 <!-- pictures -->
 
+![A Krita bundle's brushes in the library, each drawn the way Krita draws it](screenshots/1.png)
+
+![The Krita brush studio, with that brush's own settings](screenshots/2.png)
+
+<!-- /pictures -->
+
 ## What it asks for
 
 Nothing beyond reading and changing the drawing it works on. It reads the brush files you import and the reference sets you load. Reference pictures are kept in the artwork, never as links. It does not use the internet and does not ask for a folder.
