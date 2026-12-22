@@ -5,7 +5,7 @@
       "id": "io.github.artcraftandroid.brush-engine",
       "name": "ProCraft brushes",
       "author": "bearinmindcat",
-      "description": "Brushes from .brush and .brushset files, drawn by ProCraft's own brush engine: their shapes, grains, spacing, jitter, tapers, pen dynamics, colour dynamics and dual brushes.",
+      "description": "Use .brush and .brushset brushes in ToonCraft.",
       "folder": "brush-engine",
       "apps": [
         "procraft",
@@ -15,14 +15,13 @@
       "tags": [
         "brushes",
         "import"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.brush-extras",
       "name": "Brush extras",
       "author": "bearinmindcat",
-      "description": "Randomise in the brush studio, a sound as you draw, a pressure for your finger, strokes moved off the pen tip and QuickShape curves, each with a switch of its own.",
+      "description": "Random brushes, drawing sounds, finger pressure and curvy QuickShapes.",
       "folder": "brush-extras",
       "apps": [
         "procraft"
@@ -30,14 +29,13 @@
       "tags": [
         "brushes",
         "sound"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.colour-tools",
       "name": "Colour tools",
       "author": "bearinmindcat",
-      "description": "A colour triangle in Classic, colour labels on layers and ColorDrop tools, each with a switch of its own.",
+      "description": "A colour triangle, layer colour labels and a smarter ColorDrop.",
       "folder": "colour-tools",
       "apps": [
         "procraft"
@@ -45,14 +43,13 @@
       "tags": [
         "colour",
         "layers"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.edit-layout",
       "name": "Edit layout",
       "author": "bearinmindcat",
-      "description": "Panels that float, snap to the edges and to each other, fold to a tab and make room for the canvas, and bars you move anywhere, kept for each way the screen turns.",
+      "description": "Move panels and toolbars wherever you want them.",
       "folder": "edit-layout",
       "apps": [
         "procraft"
@@ -60,14 +57,13 @@
       "tags": [
         "interface",
         "panels"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.ibis-brushes",
       "name": "ibisPaint brushes",
       "author": "bearinmindcat",
-      "description": "ibisPaint brushes from pictures of their QR codes, drawn as that app draws them: timed ends, pressure and speed, jitter and particles, Double and Watercolor brushes, with a brush studio of their own.",
+      "description": "Import ibisPaint brushes from their QR codes.",
       "folder": "ibis-brushes",
       "apps": [
         "procraft",
@@ -77,14 +73,13 @@
       "tags": [
         "brushes",
         "import"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.infinite-plugins",
       "name": "Infinite Plugins",
       "author": "bearinmindcat",
-      "description": "Lasso fill, a paper for each artwork, the Solo and Trace layer views, filter layers and colour panel extras, each with a switch of its own.",
+      "description": "Lasso fill, paper textures, filter layers and layer solo.",
       "folder": "infinite-plugins",
       "apps": [
         "procraft"
@@ -93,14 +88,13 @@
         "layers",
         "paper",
         "filters"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.interface-look",
       "name": "Interface look",
       "author": "bearinmindcat",
-      "description": "The interface's size, colour and notices, its sliders, the area round the canvas and coloured brush previews, each with a switch of its own.",
+      "description": "Change the app's size, colours and canvas background.",
       "folder": "interface-look",
       "apps": [
         "procraft"
@@ -108,14 +102,13 @@
       "tags": [
         "interface",
         "colour"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.keyboard-shortcuts",
       "name": "Keyboard shortcuts",
       "author": "bearinmindcat",
-      "description": "Lets you change which keys do what, and give keys to zooming, turning and panning the canvas: pick a shortcut and press the new keys.",
+      "description": "Change your keyboard shortcuts.",
       "folder": "keyboard-shortcuts",
       "apps": [
         "procraft"
@@ -123,14 +116,13 @@
       "tags": [
         "keyboard",
         "shortcuts"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.krita-brushes",
       "name": "Krita tools",
       "author": "bearinmindcat",
-      "description": "Krita brush presets and bundles drawn as Krita draws them, edited in a Krita brush studio of their own, and Krita's reference pictures, on the canvas and round it.",
+      "description": "Use Krita brushes and reference images.",
       "folder": "krita-brushes",
       "apps": [
         "procraft",
@@ -141,14 +133,13 @@
         "brushes",
         "import",
         "reference"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.layer-toolbox",
       "name": "Layer tools",
       "author": "bearinmindcat",
-      "description": "Picked layers take one opacity together, paste goes into masks and the eyedropper picks from a layer; grid and paper fills; and effects, each with a switch of its own.",
+      "description": "Extra layer options, grids, paper and outline effects.",
       "folder": "layer-toolbox",
       "apps": [
         "procraft"
@@ -156,14 +147,13 @@
       "tags": [
         "layers",
         "fills"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.pop-up-palette",
       "name": "Pop-up palette",
       "author": "bearinmindcat",
-      "description": "A ring of your recent colours and brushes that opens where the pen is: set a pen button to Pop-up palette in Prefs, Pen buttons, then tap a colour or a brush to take it.",
+      "description": "Recent colours and brushes in a ring at your pen.",
       "folder": "pop-up-palette",
       "apps": [
         "procraft"
@@ -171,14 +161,13 @@
       "tags": [
         "colour",
         "brushes"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.radial-segments",
       "name": "Radial symmetry segments",
       "author": "bearinmindcat",
-      "description": "Radial symmetry makes as many parts as you choose, not only eight.",
+      "description": "Radial symmetry with 2 to 32 segments.",
       "folder": "radial-segments",
       "apps": [
         "procraft"
@@ -186,14 +175,13 @@
       "minAppVersion": "0.0.8",
       "tags": [
         "symmetry"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.storage-folder",
       "name": "Storage folder",
       "author": "bearinmindcat",
-      "description": "Keeps your artworks and time-lapse videos in a folder you pick, such as one a sync app keeps the same on your other devices, and brings in what changed there.",
+      "description": "Save your artworks to a folder you choose.",
       "folder": "storage-folder",
       "apps": [
         "procraft",
@@ -203,28 +191,26 @@
       "tags": [
         "files",
         "storage"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.tweening",
       "name": "Tweening",
       "author": "bearinmindcat",
-      "description": "Animation Assist's frame options get In-between: a frame drawn between a frame and the next, the drawings slid and faded between them. Tap again for more.",
+      "description": "Draws the in-between frames of an animation for you.",
       "folder": "tweening",
       "apps": [
         "procraft"
       ],
       "tags": [
         "animation"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.vector-layers",
       "name": "Vector layers",
       "author": "bearinmindcat",
-      "description": "Layers whose strokes stay strokes: drawn with any brush, then moved, restyled, cut or hidden as strokes, and filled by dropping a colour in them.",
+      "description": "Layers where you can edit strokes after drawing them.",
       "folder": "vector-layers",
       "apps": [
         "procraft"
@@ -232,14 +218,13 @@
       "tags": [
         "layers",
         "vector"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     },
     {
       "id": "io.github.artcraftandroid.view-tools",
       "name": "View tools",
       "author": "bearinmindcat",
-      "description": "Values only, more Reference windows, Reset rotation and smoothing when zoomed in, each with a switch of its own. What you save and export stays as it is.",
+      "description": "Check values in grey, open more references, reset rotation.",
       "folder": "view-tools",
       "apps": [
         "procraft"
@@ -248,8 +233,7 @@
       "tags": [
         "view",
         "reference"
-      ],
-      "picture": "screenshots/1.png"
+      ]
     }
   ],
   "plugins": []

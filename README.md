@@ -16,24 +16,24 @@ Two kinds of plugins are listed in `plugins.json`:
 
 <!-- plugins -->
 
-| | Plugin | What it does | Version |
-|---|---|---|---|
-| <img src="plugins/brush-engine/screenshots/1.png" width="160" alt="ProCraft brushes"> | [ProCraft brushes](plugins/brush-engine/) | Brushes from .brush and .brushset files, drawn by ProCraft's own brush engine: their shapes, grains, spacing, jitter, tapers, pen dynamics, colour dynamics and dual brushes. | 1.1.1 |
-| <img src="plugins/brush-extras/screenshots/1.png" width="160" alt="Brush extras"> | [Brush extras](plugins/brush-extras/) | Randomise in the brush studio, a sound as you draw, a pressure for your finger, strokes moved off the pen tip and QuickShape curves, each with a switch of its own. | 1.0.25 |
-| <img src="plugins/colour-tools/screenshots/1.png" width="160" alt="Colour tools"> | [Colour tools](plugins/colour-tools/) | A colour triangle in Classic, colour labels on layers and ColorDrop tools, each with a switch of its own. | 1.1.24 |
-| <img src="plugins/edit-layout/screenshots/1.png" width="160" alt="Edit layout"> | [Edit layout](plugins/edit-layout/) | Panels that float, snap to the edges and to each other, fold to a tab and make room for the canvas, and bars you move anywhere, kept for each way the screen turns. | 1.1.24 |
-| <img src="plugins/ibis-brushes/screenshots/1.png" width="160" alt="ibisPaint brushes"> | [ibisPaint brushes](plugins/ibis-brushes/) | ibisPaint brushes from pictures of their QR codes, drawn as that app draws them: timed ends, pressure and speed, jitter and particles, Double and Watercolor brushes, with a brush studio of their own. | 1.0.13 |
-| <img src="plugins/infinite-plugins/screenshots/1.png" width="160" alt="Infinite Plugins"> | [Infinite Plugins](plugins/infinite-plugins/) | Lasso fill, a paper for each artwork, the Solo and Trace layer views, filter layers and colour panel extras, each with a switch of its own. | 1.0.24 |
-| <img src="plugins/interface-look/screenshots/1.png" width="160" alt="Interface look"> | [Interface look](plugins/interface-look/) | The interface's size, colour and notices, its sliders, the area round the canvas and coloured brush previews, each with a switch of its own. | 1.1.24 |
-| <img src="plugins/keyboard-shortcuts/screenshots/1.png" width="160" alt="Keyboard shortcuts"> | [Keyboard shortcuts](plugins/keyboard-shortcuts/) | Lets you change which keys do what, and give keys to zooming, turning and panning the canvas: pick a shortcut and press the new keys. | 1.1.24 |
-| <img src="plugins/krita-brushes/screenshots/1.png" width="160" alt="Krita tools"> | [Krita tools](plugins/krita-brushes/) | Krita brush presets and bundles drawn as Krita draws them, edited in a Krita brush studio of their own, and Krita's reference pictures, on the canvas and round it. | 2.1.0 |
-| <img src="plugins/layer-toolbox/screenshots/1.png" width="160" alt="Layer tools"> | [Layer tools](plugins/layer-toolbox/) | Picked layers take one opacity together, paste goes into masks and the eyedropper picks from a layer; grid and paper fills; and effects, each with a switch of its own. | 1.3.24 |
-| <img src="plugins/pop-up-palette/screenshots/1.png" width="160" alt="Pop-up palette"> | [Pop-up palette](plugins/pop-up-palette/) | A ring of your recent colours and brushes that opens where the pen is: set a pen button to Pop-up palette in Prefs, Pen buttons, then tap a colour or a brush to take it. | 1.0.24 |
-| <img src="plugins/radial-segments/screenshots/1.png" width="160" alt="Radial symmetry segments"> | [Radial symmetry segments](plugins/radial-segments/) | Radial symmetry makes as many parts as you choose, not only eight. | 2.0.1 |
-| <img src="plugins/storage-folder/screenshots/1.png" width="160" alt="Storage folder"> | [Storage folder](plugins/storage-folder/) | Keeps your artworks and time-lapse videos in a folder you pick, such as one a sync app keeps the same on your other devices, and brings in what changed there. | 2.0.2 |
-| <img src="plugins/tweening/screenshots/1.png" width="160" alt="Tweening"> | [Tweening](plugins/tweening/) | Animation Assist's frame options get In-between: a frame drawn between a frame and the next, the drawings slid and faded between them. Tap again for more. | 1.1.24 |
-| <img src="plugins/vector-layers/screenshots/1.png" width="160" alt="Vector layers"> | [Vector layers](plugins/vector-layers/) | Layers whose strokes stay strokes: drawn with any brush, then moved, restyled, cut or hidden as strokes, and filled by dropping a colour in them. | 1.2.25 |
-| <img src="plugins/view-tools/screenshots/1.png" width="160" alt="View tools"> | [View tools](plugins/view-tools/) | Values only, more Reference windows, Reset rotation and smoothing when zoomed in, each with a switch of its own. What you save and export stays as it is. | 2.0.1 |
+| Plugin | What it does |
+|---|---|
+| [ProCraft brushes](plugins/brush-engine/) | Use .brush and .brushset brushes in ToonCraft. |
+| [Brush extras](plugins/brush-extras/) | Random brushes, drawing sounds, finger pressure and curvy QuickShapes. |
+| [Colour tools](plugins/colour-tools/) | A colour triangle, layer colour labels and a smarter ColorDrop. |
+| [Edit layout](plugins/edit-layout/) | Move panels and toolbars wherever you want them. |
+| [ibisPaint brushes](plugins/ibis-brushes/) | Import ibisPaint brushes from their QR codes. |
+| [Infinite Plugins](plugins/infinite-plugins/) | Lasso fill, paper textures, filter layers and layer solo. |
+| [Interface look](plugins/interface-look/) | Change the app's size, colours and canvas background. |
+| [Keyboard shortcuts](plugins/keyboard-shortcuts/) | Change your keyboard shortcuts. |
+| [Krita tools](plugins/krita-brushes/) | Use Krita brushes and reference images. |
+| [Layer tools](plugins/layer-toolbox/) | Extra layer options, grids, paper and outline effects. |
+| [Pop-up palette](plugins/pop-up-palette/) | Recent colours and brushes in a ring at your pen. |
+| [Radial symmetry segments](plugins/radial-segments/) | Radial symmetry with 2 to 32 segments. |
+| [Storage folder](plugins/storage-folder/) | Save your artworks to a folder you choose. |
+| [Tweening](plugins/tweening/) | Draws the in-between frames of an animation for you. |
+| [Vector layers](plugins/vector-layers/) | Layers where you can edit strokes after drawing them. |
+| [View tools](plugins/view-tools/) | Check values in grey, open more references, reset rotation. |
 
 <!-- /plugins -->
 
