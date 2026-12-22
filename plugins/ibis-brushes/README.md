@@ -46,7 +46,7 @@ Nothing beyond reading and changing the drawing it works on. It reads the pictur
 
 ## Version
 
-1.0.12. See [CHANGELOG.md](CHANGELOG.md).
+1.0.13. See [CHANGELOG.md](CHANGELOG.md).
 
 A plugin for ProCraft (0.0.8 and later) and ToonCraft (0.0.1 and later).
 

@@ -2,6 +2,10 @@
 
 From the history of this folder, newest first.
 
+## 1.0.13
+
+- 2026-12-20: a QR code brush naming a picture its code doesn't hold says which brush, what is missing and what stands in for it
+
 ## 1.0.12
 
 - 2026-12-18: QR code brushes at their least spacing draw about 8 times lighter, and one stroke call never lays enough dabs to get the plugin switched off as too slow (discord)
