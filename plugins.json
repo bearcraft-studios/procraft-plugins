@@ -4,7 +4,7 @@
     {
       "id": "io.github.artcraftandroid.brush-engine",
       "name": "ProCraft brushes",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Brushes from .brush and .brushset files, drawn by ProCraft's own brush engine: their shapes, grains, spacing, jitter, tapers, pen dynamics, colour dynamics and dual brushes.",
       "folder": "brush-engine",
       "apps": [
@@ -21,7 +21,7 @@
     {
       "id": "io.github.artcraftandroid.brush-extras",
       "name": "Brush extras",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Randomise in the brush studio, a sound as you draw, a pressure for your finger, strokes moved off the pen tip and QuickShape curves, each with a switch of its own.",
       "folder": "brush-extras",
       "apps": [
@@ -36,7 +36,7 @@
     {
       "id": "io.github.artcraftandroid.colour-tools",
       "name": "Colour tools",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "A colour triangle in Classic, colour labels on layers and ColorDrop tools, each with a switch of its own.",
       "folder": "colour-tools",
       "apps": [
@@ -51,7 +51,7 @@
     {
       "id": "io.github.artcraftandroid.edit-layout",
       "name": "Edit layout",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Panels that float, snap to the edges and to each other, fold to a tab and make room for the canvas, and bars you move anywhere, kept for each way the screen turns.",
       "folder": "edit-layout",
       "apps": [
@@ -66,7 +66,7 @@
     {
       "id": "io.github.artcraftandroid.ibis-brushes",
       "name": "ibisPaint brushes",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "ibisPaint brushes from pictures of their QR codes, drawn as that app draws them: timed ends, pressure and speed, jitter and particles, Double and Watercolor brushes, with a brush studio of their own.",
       "folder": "ibis-brushes",
       "apps": [
@@ -83,7 +83,7 @@
     {
       "id": "io.github.artcraftandroid.infinite-plugins",
       "name": "Infinite Plugins",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Lasso fill, a paper for each artwork, the Solo and Trace layer views, filter layers and colour panel extras, each with a switch of its own.",
       "folder": "infinite-plugins",
       "apps": [
@@ -99,7 +99,7 @@
     {
       "id": "io.github.artcraftandroid.interface-look",
       "name": "Interface look",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "The interface's size, colour and notices, its sliders, the area round the canvas and coloured brush previews, each with a switch of its own.",
       "folder": "interface-look",
       "apps": [
@@ -114,7 +114,7 @@
     {
       "id": "io.github.artcraftandroid.keyboard-shortcuts",
       "name": "Keyboard shortcuts",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Lets you change which keys do what, and give keys to zooming, turning and panning the canvas: pick a shortcut and press the new keys.",
       "folder": "keyboard-shortcuts",
       "apps": [
@@ -129,7 +129,7 @@
     {
       "id": "io.github.artcraftandroid.krita-brushes",
       "name": "Krita tools",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Krita brush presets and bundles drawn as Krita draws them, edited in a Krita brush studio of their own, and Krita's reference pictures, on the canvas and round it.",
       "folder": "krita-brushes",
       "apps": [
@@ -147,7 +147,7 @@
     {
       "id": "io.github.artcraftandroid.layer-toolbox",
       "name": "Layer tools",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Picked layers take one opacity together, paste goes into masks and the eyedropper picks from a layer; grid and paper fills; and effects, each with a switch of its own.",
       "folder": "layer-toolbox",
       "apps": [
@@ -162,7 +162,7 @@
     {
       "id": "io.github.artcraftandroid.pop-up-palette",
       "name": "Pop-up palette",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "A ring of your recent colours and brushes that opens where the pen is: set a pen button to Pop-up palette in Prefs, Pen buttons, then tap a colour or a brush to take it.",
       "folder": "pop-up-palette",
       "apps": [
@@ -177,7 +177,7 @@
     {
       "id": "io.github.artcraftandroid.radial-segments",
       "name": "Radial symmetry segments",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Radial symmetry makes as many parts as you choose, not only eight.",
       "folder": "radial-segments",
       "apps": [
@@ -192,7 +192,7 @@
     {
       "id": "io.github.artcraftandroid.storage-folder",
       "name": "Storage folder",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Keeps your artworks and time-lapse videos in a folder you pick, such as one a sync app keeps the same on your other devices, and brings in what changed there.",
       "folder": "storage-folder",
       "apps": [
@@ -209,7 +209,7 @@
     {
       "id": "io.github.artcraftandroid.tweening",
       "name": "Tweening",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Animation Assist's frame options get In-between: a frame drawn between a frame and the next, the drawings slid and faded between them. Tap again for more.",
       "folder": "tweening",
       "apps": [
@@ -223,7 +223,7 @@
     {
       "id": "io.github.artcraftandroid.vector-layers",
       "name": "Vector layers",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Layers whose strokes stay strokes: drawn with any brush, then moved, restyled, cut or hidden as strokes, and filled by dropping a colour in them.",
       "folder": "vector-layers",
       "apps": [
@@ -238,7 +238,7 @@
     {
       "id": "io.github.artcraftandroid.view-tools",
       "name": "View tools",
-      "author": "Bearcraft Studios",
+      "author": "bearinmindcat",
       "description": "Values only, more Reference windows, Reset rotation and smoothing when zoomed in, each with a switch of its own. What you save and export stays as it is.",
       "folder": "view-tools",
       "apps": [

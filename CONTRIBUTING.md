@@ -98,7 +98,7 @@ A new plugin of ours is a new folder plus an entry in `"folders"`:
 {
   "id": "io.example.thing",
   "name": "Thing",
-  "author": "Bearcraft Studios",
+  "author": "bearinmindcat",
   "description": "One sentence.",
   "folder": "thing",
   "apps": ["procraft"],
