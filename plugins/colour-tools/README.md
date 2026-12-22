@@ -16,7 +16,7 @@ Colour tools changes how you pick and fill colour. It gives the Classic colour t
 
 ## How to use it
 
-Switch it on first. Open the Plugins page and find Colour tools under Core plugins. Tap Turn on. Its switches are on its card.
+Switch it on first. Open the Plugins page and find Colour tools. Tap Turn on. Its switches are on its card.
 
 Colour triangle
 1. On the Plugins page, turn on Colour tools, then turn on Colour triangle and Triangle in Classic.

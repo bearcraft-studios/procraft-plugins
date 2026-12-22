@@ -18,7 +18,7 @@ Settings on its card:
 
 ## How to use it
 
-Switch it on first. Open the Plugins page and find Brush extras under Core plugins. Tap Turn on. Its switches are on its card.
+Switch it on first. Open the Plugins page and find Brush extras. Tap Turn on. Its switches are on its card.
 
 Brush randomiser
 1. Turn on Brush randomiser on the plugin's card.
