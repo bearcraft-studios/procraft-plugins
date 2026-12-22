@@ -104,6 +104,7 @@ DIGITS = re.compile(r'[0-9]+\Z')
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}\Z')
 FOLDER = re.compile(r'[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?\Z')
 PICTURE_NAME = re.compile(r'\.(png|jpe?g|webp)\Z', re.I)
+AUTHOR_URL = re.compile(r'https://github\.com/[A-Za-z0-9][A-Za-z0-9._/-]*\Z')
 README_PICTURE = re.compile(r'!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)')
 
 
@@ -235,6 +236,11 @@ def valid_picture(picture):
             and PICTURE_NAME.search(picture) is not None)
 
 
+def valid_author_url(url):
+    """An author's page as the app opens it: on GitHub, https, a plain path."""
+    return isinstance(url, str) and len(url) <= 200 and AUTHOR_URL.match(url) is not None
+
+
 def problems(item, folder=False):
     """What breaks the list's rules in one entry, as the app reads it (the first thing it finds).
     `folder`: an entry of "folders" (a plugin in a folder here), not of "plugins" (an author's own
@@ -252,6 +258,8 @@ def problems(item, folder=False):
             return ['`folder`: the plugin\'s folder under plugins/ (1 to 64 lower-case letters, digits and -)']
         if 'repo' in item:
             return ['`repo`: a folder entry has none (its plugin is in this repository)']
+        if 'authorUrl' in item and not valid_author_url(item['authorUrl']):
+            return ['`authorUrl`: the author\'s page on GitHub, https://github.com/name']
     elif not repository(item.get('repo')):
         return ['`repo`: owner/name on GitHub']
     apps = item.get('apps')

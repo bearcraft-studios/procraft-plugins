@@ -67,7 +67,7 @@ for updates, opening a plugin's page, Install, Update); nothing in the backgroun
   README, not the plugin's code.
 - **When the README is read.** When a plugin's page opens, not for the cards: from `README.md` at the
   top of the plugin's default branch (for a plugin in a folder here, the one in its folder), with
-  its pictures after the text. The `picture` of an entry is the card's small picture.
+  its pictures after the text.
 - **When the manifest is read.** When a file is installed or updated, from the file itself, and
   never before: the app checks that its `id` is the entry's and shows what the plugin can do. The
   list's own fields (`name`, `author`, `description`) are what Browse shows before that.

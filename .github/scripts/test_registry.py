@@ -80,12 +80,15 @@ class Entries(unittest.TestCase):
     def test_good_folder_entry(self):
         self.assertEqual(registry.problems(GOOD, folder=True), [])
         self.assertEqual(registry.problems({**GOOD, 'picture': 'screenshots/1.png'}, folder=True), [])
+        self.assertEqual(registry.problems({**GOOD, 'authorUrl': 'https://github.com/jane'}, folder=True), [])
 
     def test_bad_folder_entries(self):
         for change in ({'folder': 'Bad Folder'}, {'folder': '-x'}, {'folder': 'a' * 65}, {'repo': 'a/b'},
                        {'id': 'procraft.thing'}, {'id': 'one'}, {'name': ''}, {'description': 'x' * 201},
                        {'apps': []}, {'tags': ['Upper']}, {'minAppVersion': 'new'}, {'picture': '../x.png'},
-                       {'picture': 'https://example.com/x.png'}, {'picture': 'x.gif'}, {'author': 'a\u200bb'}):
+                       {'picture': 'https://example.com/x.png'}, {'picture': 'x.gif'}, {'author': 'a\u200bb'},
+                       {'authorUrl': 'http://github.com/jane'}, {'authorUrl': 'https://github.com.example.com/jane'},
+                       {'authorUrl': 'https://github.com/'}, {'authorUrl': 'https://github.com/jane\n'}, {'authorUrl': None}):
             self.assertTrue(registry.problems({**GOOD, **change}, folder=True), change)
         self.assertTrue(registry.problems({k: v for k, v in GOOD.items() if k != 'folder'}, folder=True))
 

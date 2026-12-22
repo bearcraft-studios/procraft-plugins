@@ -21,8 +21,7 @@
      "repo": "jane/grid-tools",
      "apps": ["procraft"],
      "minAppVersion": "0.0.9",
-     "tags": ["layers", "guides"],
-     "picture": "docs/card.png"
+     "tags": ["layers", "guides"]
    }
    ```
 
@@ -40,13 +39,13 @@
 |---|---|
 | `id` | The plugin's id, as its manifest gives it: lower-case letters, digits and `-`, in at least two dotted parts (`jane.grid-tools`). Not an app's own (`procraft.…`, `tooncraft.…`, `craft.…`). One entry per id. |
 | `name` | 1 to 60 characters. |
-| `author` | 1 to 60 characters. |
+| `author` | 1 to 60 characters. On your plugin's page it opens your repository's owner on GitHub. |
 | `description` | 1 to 200 characters. One sentence. |
 | `repo` | `owner/name` on GitHub. One entry per repository. |
 | `apps` | The apps it runs in (`procraft`, `tooncraft`). Must include `procraft`: ProCraft shows only the entries naming it. |
 | `minAppVersion` | Optional. The oldest ProCraft it runs on (`"0.0.9"`), or one per app (`{"procraft": "0.0.9"}`). Older apps don't show it. |
 | `tags` | Optional. Up to 8 words, each 1 to 24 lower-case letters, digits and `-`. |
-| `picture` | Optional. A picture in your repository for the small picture on Browse's card: a path like `docs/card.png`, PNG, JPEG or WebP. |
+| `picture` | No longer used: accepted, and shown nowhere. Pictures go in your README. |
 
 Text is plain: no control or invisible characters. An entry that breaks a rule isn't shown by the app,
 and the check says which rule.
@@ -99,16 +98,17 @@ A new plugin of ours is a new folder plus an entry in `"folders"`:
   "id": "io.example.thing",
   "name": "Thing",
   "author": "bearinmindcat",
+  "authorUrl": "https://github.com/bearinmindcat",
   "description": "One sentence.",
   "folder": "thing",
   "apps": ["procraft"],
-  "tags": ["layers"],
-  "picture": "screenshots/1.png"
+  "tags": ["layers"]
 }
 ```
 
 `folder` is 1 to 64 lower-case letters, digits and `-` (not at either end), one entry per folder, and
-the folder holds a manifest whose `id` is the entry's.
+the folder holds a manifest whose `id` is the entry's. `authorUrl` is optional: the author's page on
+GitHub (`https://github.com/…`), which their name opens on the plugin's page.
 
 ## Plugins taken off the list: `removed.json`
 
