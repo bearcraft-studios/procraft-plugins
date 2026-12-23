@@ -1,7 +1,7 @@
 {
   "plugins": {
     "io.github.artcraftandroid.brush-engine": {
-      "downloads": 5,
+      "downloads": 8,
       "latest": "1.1.1",
       "notes": "- 2026-12-04: The brush files plugin takes brush libraries and is named ProCraft brushes, and the storage folder plugin speaks of projects and exports in ToonCraft",
       "sha256": "1e0ab5cd516e4e0b74bc180db22144fb9b9cb830f13518b63c3455055b8ec5b2",
@@ -37,7 +37,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/edit-layout-1.1.24/edit-layout.craft-plugin"
     },
     "io.github.artcraftandroid.ibis-brushes": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.0.13",
       "notes": "- 2026-12-20: a QR code brush naming a picture its code doesn't hold says which brush, what is missing and what stands in for it",
       "sha256": "fd9cf824ef5f99261a8abb1d74c060317774f92707d3243b3555daeb57a46788",
@@ -73,7 +73,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/keyboard-shortcuts-1.1.24/keyboard-shortcuts.craft-plugin"
     },
     "io.github.artcraftandroid.krita-brushes": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "2.1.0",
       "notes": "- 2026-12-19: Krita brushes is now Krita tools, with reference pictures on the canvas and round it as Krita has them, behind a switch on its card, and Krita's sets of them (.krf) loaded and saved (discord)",
       "sha256": "20763903a0d5b0d8c3fe939d195f1156fe2eb1d8ced49d4beb559309c0e695c1",
@@ -136,7 +136,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/vector-layers-1.2.25/vector-layers.craft-plugin"
     },
     "io.github.artcraftandroid.view-tools": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "2.0.1",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "6923482f36996656e80350c3473d233503ae5885c9e5d1cd7c700dc98d42be97",
@@ -146,5 +146,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-22T20:50:25Z"
+  "updated": "2026-12-23T10:24:46Z"
 }
