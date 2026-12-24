@@ -1,0 +1,31 @@
+name: Report a plugin
+description: A listed plugin does harm, breaks the rules of the list, or no longer works.
+title: "Report: "
+labels: ["report"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin
+      description: Its name or id, as the app shows it.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - It does something harmful or unexpected (files, network, the drawing)
+        - It copies someone else's work
+        - Its listing says something untrue
+        - It no longer installs or runs
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw. The plugin's version, and the app's, help.
+    validations:
+      required: true

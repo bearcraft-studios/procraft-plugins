@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.wasm binary
+*.brushset binary
+*.craft-plugin binary
