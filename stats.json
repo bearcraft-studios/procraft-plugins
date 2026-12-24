@@ -1,7 +1,7 @@
 {
   "plugins": {
     "io.github.artcraftandroid.brush-engine": {
-      "downloads": 8,
+      "downloads": 21,
       "latest": "1.1.1",
       "notes": "- 2026-12-04: The brush files plugin takes brush libraries and is named ProCraft brushes, and the storage folder plugin speaks of projects and exports in ToonCraft",
       "sha256": "1e0ab5cd516e4e0b74bc180db22144fb9b9cb830f13518b63c3455055b8ec5b2",
@@ -10,7 +10,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/brush-engine-1.1.1/brush-engine.craft-plugin"
     },
     "io.github.artcraftandroid.brush-extras": {
-      "downloads": 1,
+      "downloads": 3,
       "latest": "1.0.25",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "ad0b9bd96f52609f38f049c6eadc5a836b9e5da1b2f6142d98b1926302a72857",
@@ -19,7 +19,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/brush-extras-1.0.25/brush-extras.craft-plugin"
     },
     "io.github.artcraftandroid.colour-tools": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.1.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "0c41637866fabcd464ce5f80e510ac5178c6d7594b0b3a5e54f56e08598e1aad",
@@ -28,7 +28,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/colour-tools-1.1.24/colour-tools.craft-plugin"
     },
     "io.github.artcraftandroid.edit-layout": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.1.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "c35a03450c82d9cd4205c72d79d42f1286efd547674c86ec494df216a5f01263",
@@ -37,7 +37,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/edit-layout-1.1.24/edit-layout.craft-plugin"
     },
     "io.github.artcraftandroid.ibis-brushes": {
-      "downloads": 2,
+      "downloads": 4,
       "latest": "1.0.13",
       "notes": "- 2026-12-20: a QR code brush naming a picture its code doesn't hold says which brush, what is missing and what stands in for it",
       "sha256": "fd9cf824ef5f99261a8abb1d74c060317774f92707d3243b3555daeb57a46788",
@@ -46,7 +46,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/ibis-brushes-1.0.13/ibis-brushes.craft-plugin"
     },
     "io.github.artcraftandroid.infinite-plugins": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.0.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "37568fca8eb89d0ac5faddd6a5105fa230d2d406ba7c4ec615efe70164ba0e35",
@@ -55,7 +55,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/infinite-plugins-1.0.24/infinite-plugins.craft-plugin"
     },
     "io.github.artcraftandroid.interface-look": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.1.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "f2efcca7d7e4f829fa695dfe84e33ab89522c0738b7657f0cf06acc3f4222b45",
@@ -64,7 +64,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/interface-look-1.1.24/interface-look.craft-plugin"
     },
     "io.github.artcraftandroid.keyboard-shortcuts": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.1.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "3c7b245817a734983cfe7996777537dd1ddc1df59e368342865dcccc7c454bce",
@@ -73,7 +73,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/keyboard-shortcuts-1.1.24/keyboard-shortcuts.craft-plugin"
     },
     "io.github.artcraftandroid.krita-brushes": {
-      "downloads": 2,
+      "downloads": 3,
       "latest": "2.1.0",
       "notes": "- 2026-12-19: Krita brushes is now Krita tools, with reference pictures on the canvas and round it as Krita has them, behind a switch on its card, and Krita's sets of them (.krf) loaded and saved (discord)",
       "sha256": "20763903a0d5b0d8c3fe939d195f1156fe2eb1d8ced49d4beb559309c0e695c1",
@@ -82,7 +82,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/krita-brushes-2.1.0/krita-brushes.craft-plugin"
     },
     "io.github.artcraftandroid.layer-toolbox": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.3.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "0d63b1d205519d8a280e32ac54a0c12cee26602158df1d2893ba44713ea24cea",
@@ -91,7 +91,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/layer-toolbox-1.3.24/layer-toolbox.craft-plugin"
     },
     "io.github.artcraftandroid.pop-up-palette": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.0.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "3f1aab100afcf492f50585ccdf7df3dcbc3ed417b13651b26c28f9b8b99adfaf",
@@ -100,7 +100,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/pop-up-palette-1.0.24/pop-up-palette.craft-plugin"
     },
     "io.github.artcraftandroid.radial-segments": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "2.0.1",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "8458749d46ecd89b81991c6207861f977929f9126d7074e22b730f5a4b6c830f",
@@ -109,7 +109,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/radial-segments-2.0.1/radial-segments.craft-plugin"
     },
     "io.github.artcraftandroid.storage-folder": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "2.0.2",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "737e8e76b5391a3d255a113636b9aab40a9a8d333b3f230502161a5783419a48",
@@ -118,7 +118,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/storage-folder-2.0.2/storage-folder.craft-plugin"
     },
     "io.github.artcraftandroid.tweening": {
-      "downloads": 1,
+      "downloads": 3,
       "latest": "1.1.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "613857fd35f7c5ec2916704836fe01a05771ac17da011e1afcda1c684ea86d0f",
@@ -127,7 +127,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/tweening-1.1.24/tweening.craft-plugin"
     },
     "io.github.artcraftandroid.vector-layers": {
-      "downloads": 1,
+      "downloads": 2,
       "latest": "1.2.25",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "b4607b7dee9559004cd3727d6c8feae0bb55896a710b1f374582a7a73a69b034",
@@ -136,7 +136,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/vector-layers-1.2.25/vector-layers.craft-plugin"
     },
     "io.github.artcraftandroid.view-tools": {
-      "downloads": 2,
+      "downloads": 5,
       "latest": "2.0.1",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "6923482f36996656e80350c3473d233503ae5885c9e5d1cd7c700dc98d42be97",
@@ -146,5 +146,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-23T10:24:46Z"
+  "updated": "2026-12-24T10:39:56Z"
 }
