@@ -252,5 +252,24 @@
       ]
     }
   ],
-  "plugins": []
+  "plugins": [
+    {
+      "id": "org.mangatools.screentone.live.patterns",
+      "name": "Manga Screentone Live Patterns",
+      "author": "genaminna",
+      "description": "Create live manga screentones with adjustable frequency, angle, density, grain, X/Y positioning and optional posterization on white or transparent backgrounds.",
+      "repo": "genaminna/procraft-manga-screentones",
+      "apps": [
+        "procraft"
+      ],
+      "minAppVersion": "0.0.9",
+      "tags": [
+        "manga",
+        "comics",
+        "screentone",
+        "halftone",
+        "noise"
+      ]
+    }
+  ]
 }
