@@ -1,0 +1,21 @@
+# One workspace for every plugin here, so they build with one lock file and one set of settings.
+[workspace]
+resolver = "3"
+members = ["plugins/*"]
+
+[workspace.dependencies]
+# The plugin interface and the engine come from the app's repository, at a commit that is pushed
+# there. To move to a newer interface, change the commit here (and the one in tools/pack_plugin.py
+# reads it from here), then pack and compare.
+procraft-plugin = { git = "https://github.com/bearcraft-studios/procraft", rev = "2c7fcd11816ba69684456748ded87e5f87767bab" }
+procraft-engine = { git = "https://github.com/bearcraft-studios/procraft", rev = "2c7fcd11816ba69684456748ded87e5f87767bab" }
+
+# What a packed plugin is built with. A plugin that needs another opt-level or codegen-units says
+# so in its own Cargo.toml under [package.metadata.pack]; tools/pack_plugin.py builds it with that
+# for the plugin and everything it is linked with, as each plugin was built before they shared a
+# workspace.
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true

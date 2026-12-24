@@ -1,0 +1,93 @@
+# Releases a folder's plugin when its version changes on main: for each folder whose manifest
+# version has no tag <folder>-<version> yet, builds and packs it (tools/pack_plugin.py) and makes a
+# release with that tag, the one file <folder>.craft-plugin, and the notes from its CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/**
+      - plugins.json
+      - Cargo.toml
+      - Cargo.lock
+      - tools/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # The Rust a plugin's file is built with: the same Rust makes the same file.
+  RUST_VERSION: "1.99.0"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      folders: ${{ steps.plan.outputs.folders }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: The folders without a release for their version
+        id: plan
+        run: |
+          python3 .github/scripts/registry.py plan > "$RUNNER_TEMP/plan.txt"
+          echo "folders=$(jq -R -s -c 'split("\n") | map(select(length > 0))' "$RUNNER_TEMP/plan.txt")" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.folders != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: ${{ fromJSON(needs.plan.outputs.folders) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target wasm32-unknown-unknown --no-self-update
+          rustup default "$RUST_VERSION"
+
+      - name: Pack
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: python3 tools/pack_plugin.py "$FOLDER" --out "$RUNNER_TEMP/dist"
+
+      - name: Release
+        env:
+          FOLDER: ${{ matrix.folder }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/release_notes.py "$FOLDER" "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/release.env"
+          . "$RUNNER_TEMP/release.env"
+          gh release create "$FOLDER-$VERSION" "$RUNNER_TEMP/dist/$FOLDER.craft-plugin" \
+            --title "$NAME $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
+
+  stats:
+    needs: build
+    if: always() && needs.build.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Count again, so the app sees the new releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run stats.yml --repo "$GITHUB_REPOSITORY"

@@ -1,0 +1,46 @@
+# Puts the check's result on its pull request: the label "Ready for review" or "Validation failed",
+# and one comment of its own that it updates. It runs from the main branch, with write rights,
+# and never runs anything the pull request brings: it reads the check's report (two text files)
+# as data and finds the pull request by the commit the check ran on. It also gates changes to the
+# checks themselves (label touches-checks, status checks-gate): it runs from main, which no pull
+# request can change.
+name: Report the check
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: write
+  statuses: write
+
+jobs:
+  report:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: The check's report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: check-report
+          path: ${{ runner.temp }}/report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Label and comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          REPORT_DIR: ${{ runner.temp }}/report
+        run: python3 .github/scripts/report.py

@@ -1,0 +1,18 @@
+[package]
+name = "storage-folder"
+version = "2.0.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+description = "A plugin for the Craft apps: documents and time-lapse videos kept in a folder you pick, and brought in from it"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# the neutral interface (craft@1, craft_*): one file for every app its manifest names
+procraft-plugin = { workspace = true, features = ["craft"] }
+
+# Built with these settings by tools/pack_plugin.py (the rest is the workspace's [profile.release]).
+[package.metadata.pack]
+opt-level = "s"
