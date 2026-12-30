@@ -1,7 +1,7 @@
 {
   "plugins": {
     "io.github.artcraftandroid.brush-engine": {
-      "downloads": 144,
+      "downloads": 158,
       "latest": "1.1.1",
       "notes": "- 2026-12-04: The brush files plugin takes brush libraries and is named ProCraft brushes, and the storage folder plugin speaks of projects and exports in ToonCraft",
       "sha256": "1e0ab5cd516e4e0b74bc180db22144fb9b9cb830f13518b63c3455055b8ec5b2",
@@ -37,7 +37,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/edit-layout-1.1.24/edit-layout.craft-plugin"
     },
     "io.github.artcraftandroid.ibis-brushes": {
-      "downloads": 7,
+      "downloads": 8,
       "latest": "1.0.13",
       "notes": "- 2026-12-20: a QR code brush naming a picture its code doesn't hold says which brush, what is missing and what stands in for it",
       "sha256": "fd9cf824ef5f99261a8abb1d74c060317774f92707d3243b3555daeb57a46788",
@@ -127,7 +127,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/tweening-1.1.24/tweening.craft-plugin"
     },
     "io.github.artcraftandroid.vector-layers": {
-      "downloads": 3,
+      "downloads": 4,
       "latest": "1.2.25",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "b4607b7dee9559004cd3727d6c8feae0bb55896a710b1f374582a7a73a69b034",
@@ -146,5 +146,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-29T11:17:53Z"
+  "updated": "2026-12-30T10:55:48Z"
 }
