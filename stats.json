@@ -1,7 +1,7 @@
 {
   "plugins": {
     "io.github.artcraftandroid.brush-engine": {
-      "downloads": 158,
+      "downloads": 180,
       "latest": "1.1.1",
       "notes": "- 2026-12-04: The brush files plugin takes brush libraries and is named ProCraft brushes, and the storage folder plugin speaks of projects and exports in ToonCraft",
       "sha256": "1e0ab5cd516e4e0b74bc180db22144fb9b9cb830f13518b63c3455055b8ec5b2",
@@ -10,7 +10,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/brush-engine-1.1.1/brush-engine.craft-plugin"
     },
     "io.github.artcraftandroid.brush-extras": {
-      "downloads": 8,
+      "downloads": 9,
       "latest": "1.0.25",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "ad0b9bd96f52609f38f049c6eadc5a836b9e5da1b2f6142d98b1926302a72857",
@@ -55,7 +55,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/infinite-plugins-1.0.24/infinite-plugins.craft-plugin"
     },
     "io.github.artcraftandroid.interface-look": {
-      "downloads": 4,
+      "downloads": 5,
       "latest": "1.1.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "f2efcca7d7e4f829fa695dfe84e33ab89522c0738b7657f0cf06acc3f4222b45",
@@ -82,7 +82,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/krita-brushes-2.1.0/krita-brushes.craft-plugin"
     },
     "io.github.artcraftandroid.layer-toolbox": {
-      "downloads": 4,
+      "downloads": 5,
       "latest": "1.3.24",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "0d63b1d205519d8a280e32ac54a0c12cee26602158df1d2893ba44713ea24cea",
@@ -136,7 +136,7 @@
       "url": "https://github.com/bearcraft-studios/procraft-plugins/releases/download/vector-layers-1.2.25/vector-layers.craft-plugin"
     },
     "io.github.artcraftandroid.view-tools": {
-      "downloads": 8,
+      "downloads": 9,
       "latest": "2.0.1",
       "notes": "- 2026-12-13: The app, Pocket, the bundled plugins and the brush library in 29 languages, following the system's language",
       "sha256": "6923482f36996656e80350c3473d233503ae5885c9e5d1cd7c700dc98d42be97",
@@ -146,5 +146,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-30T10:55:48Z"
+  "updated": "2026-12-31T11:15:33Z"
 }
