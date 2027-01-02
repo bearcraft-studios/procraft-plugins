@@ -252,5 +252,23 @@
       ]
     }
   ],
-  "plugins": []
+  "plugins": [
+    {
+      "id": "org.mangatools.threshold.live",
+      "name": "Live Binary Threshold",
+      "author": "genaminna",
+      "description": "Turn soft brush strokes into solid black ink with a live threshold slider and a choice of white or transparent paper.",
+      "repo": "genaminna/procraft-binary-threshold",
+      "apps": [
+        "procraft"
+      ],
+      "tags": [
+        "manga",
+        "inking",
+        "threshold",
+        "comics",
+        "filter"
+      ]
+    }
+  ]
 }
